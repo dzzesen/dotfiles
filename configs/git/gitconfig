@@ -1,6 +1,6 @@
 [user]
 	name = dzzesen
-	email = work@example.com
+	email = personal@example.com
 [core]
 	editor = vim --nofork
 [alias]
