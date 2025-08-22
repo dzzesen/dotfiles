@@ -66,6 +66,12 @@
       path: configs/browser/chromium/webapps/chatgpt/chatgpt.desktop
     ~/.local/share/applications/perplexity.desktop:
       path: configs/browser/chromium/webapps/perplexity/perplexity.desktop
+    ~/.local/share/applications/gmail-personal.desktop:
+      path: configs/browser/chromium/webapps/gmail/gmail-personal.desktop
+    ~/.local/share/applications/gmail-work.desktop:
+      path: configs/browser/chromium/webapps/gmail/gmail-work.desktop
+    ~/.local/share/applications/gmail-client.desktop:
+      path: configs/browser/chromium/webapps/gmail/gmail-client.desktop
 
 - shell:
     - command: git submodule update --init --recursive
