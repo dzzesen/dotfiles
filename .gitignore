@@ -1,2 +1,3 @@
 *.pyc
 .ruff_cache
+.zed/
