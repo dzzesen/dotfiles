@@ -19,6 +19,9 @@
       ~/.config/fish/completions:
           path: configs/fish/completions
           force: true
+      ~/.config/fish/functions:
+          path: configs/fish/functions
+          force: true
       ~/.config/direnv/direnv.toml:
           path: configs/direnv/direnv.toml
       ~/.config/user-dirs.dirs:
