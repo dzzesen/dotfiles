@@ -373,6 +373,17 @@
     "agent": {
         "tool_permissions": {
             "tools": {
+                "terminal": {
+                    "default": "allow",
+                    "always_allow": [
+                        {
+                            "pattern": "^pytest\\s+apps/kudos/tests/test_jobs\\.py(\\s|$)"
+                        },
+                        {
+                            "pattern": "^ruff\\s+check(\\s|$)"
+                        }
+                    ]
+                },
                 "mcp:birthdaybot-obsidian-mcp:find_orphan_notes": {
                     "default": "allow",
                 },
