@@ -24,9 +24,6 @@
           force: true
       ~/.config/direnv/direnv.toml:
           path: configs/direnv/direnv.toml
-      ~/.config/user-dirs.dirs:
-          path: configs/user-dirs/user-dirs.dirs
-          force: True
       ~/.config/paru/paru.conf:
           path: configs/paru/paru.conf
       ~/.config/kitty:
