@@ -1,0 +1,52 @@
+[settings]
+default_target_type = "symbolic"
+
+[home]
+depends = [
+  "git",
+  "fish",
+  "direnv",
+  "paru",
+  "kitty",
+  "zed",
+  "starship",
+  "lsd",
+]
+
+[system]
+depends = [
+  "keyd",
+  "pacman",
+]
+
+[git.files]
+"configs/git/gitconfig" = "~/.gitconfig"
+
+[fish.files]
+"configs/fish/config.fish" = "~/.config/fish/config.fish"
+"configs/fish/completions" = "~/.config/fish/completions"
+"configs/fish/functions" = "~/.config/fish/functions"
+
+[direnv.files]
+"configs/direnv/direnv.toml" = "~/.config/direnv/direnv.toml"
+
+[paru.files]
+"configs/paru/paru.conf" = "~/.config/paru/paru.conf"
+
+[kitty.files]
+"configs/kitty" = "~/.config/kitty"
+
+[zed.files]
+"configs/zed" = "~/.config/zed"
+
+[starship.files]
+"configs/starship/starship.toml" = "~/.config/starship.toml"
+
+[lsd.files]
+"configs/lsd" = "~/.config/lsd"
+
+[keyd.files]
+"configs/keyd/default.conf" = "/etc/keyd/default.conf"
+
+[pacman.files]
+"configs/paru/pacman.conf" = "/etc/pacman.conf"

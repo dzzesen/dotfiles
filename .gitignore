@@ -1,3 +1,7 @@
 *.pyc
 .ruff_cache
 .zed/
+.dotter/cache.toml
+.dotter/cache/
+.dotter/cache-*.toml
+.dotter/cache-*/

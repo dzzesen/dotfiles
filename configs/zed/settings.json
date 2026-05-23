@@ -373,6 +373,13 @@
     "agent": {
         "tool_permissions": {
             "tools": {
+                "fetch": {
+                    "always_allow": [
+                        {
+                            "pattern": "^https?://raw\\.githubusercontent\\.com"
+                        }
+                    ]
+                },
                 "terminal": {
                     "default": "allow",
                     "always_allow": [
