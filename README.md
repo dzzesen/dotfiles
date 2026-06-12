@@ -4,11 +4,6 @@
 
 These dotfiles use [Dotter](https://github.com/SuperCuber/dotter) for deployment.
 
-Install git:
-```bash
-sudo pacman -S git
-```
-
 Install paru package manager:
 ```bash
 sudo pacman -S --needed base-devel
@@ -24,23 +19,11 @@ Install packages:
 paru dotter-rs-bin       # dotfiles manager
 paru keyd                # key remapper
 paru otf-myna            # terminal font
-paru noto-fonts-emoji    # emoji font
 paru papirus-icon-theme  # icon theme
 paru fish                # shell
 paru starship            # prompt
-paru nvim                # text editor
-paru btop                # system monitor
 paru lsd                 # file listing
-paru pgcli               # postgres cli
-paru josuto              # file manager
-paru witr                # why it run
-paru obs-studio          # video recording
-paru slack-desktop       # slack desktop
-paru telegram-desktop    # telegram desktop
-paru vivaldi             # vivaldi browser
 paru haruna              # kde video player
-paru gwenview            # kde image viewer
-paru cloudflared         # cloudflare tunnel
 paru direnv              # environment variable manager
 paru podman              # container runtime
 paru podman-compose      # container orchestration
