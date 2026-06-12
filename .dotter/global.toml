@@ -17,6 +17,7 @@ depends = [
 depends = [
   "keyd",
   "pacman",
+  "networkmanager",
 ]
 
 [git.files]
@@ -50,3 +51,6 @@ depends = [
 
 [pacman.files]
 "configs/paru/pacman.conf" = "/etc/pacman.conf"
+
+[networkmanager.files]
+"configs/networkmanager/conf.d/wifi-powersave.conf" = "/etc/NetworkManager/conf.d/wifi-powersave.conf"
