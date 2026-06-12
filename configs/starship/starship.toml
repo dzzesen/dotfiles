@@ -5,11 +5,9 @@ palette = "catppuccin_macchiato"
 format = """
 $os\
 $fill\
-$memory_usage\
-$battery\
 $cmd_duration\
 $time\
-\n\n\
+\n\
 $directory\
 (\n\
 $python\
@@ -19,7 +17,7 @@ $git_state\
 $git_status\
 $git_metrics)\
 \n\
-[ ](blue)
+[>>> ](blue)
 """
 
 [os]
@@ -27,74 +25,53 @@ style = 'blue'
 disabled = false
 
 [os.symbols]
-Arch = '󰣇 '
-Linux = '󰌽 '
-Macos = ' '
+Arch = '🐧'
+CachyOS = '🐧'
 
 [fill]
 symbol = '─'
 style = 'blue'
 
-[memory_usage]
-threshold = 50
-format = ' [$symbol $ram\($ram_pct\)( $swap\($swap_pct\))]($style)'
-symbol = '󰍛'
-style = 'italic blue'
-disabled = false
-
-[battery]
-format = '[ $symbol$percentage]($style)'
-disabled = false
-
-[[battery.display]]
-threshold = 30
-style = "yellow"
-discharging_symbol = "󱊡 "
-
-[[battery.display]]
-threshold = 10
-style = "red"
-discharging_symbol = "󰂎 "
-
 [cmd_duration]
 min_time = 10_000 # 10s
-format = '[ 󱦟 $duration]($style)'
+format = '[ ⌛ $duration]($style)'
 style = 'red'
 disabled = false
 
 [time]
-format = '[ $time]($style)'
+format = ' [$time]($style)'
 style = 'blue'
 disabled = false
 
 [directory]
-format = '[󰉓]($style) [$read_only]($read_only_style) [$path]($style) '
+format = '[$read_only]($read_only_style)[$path]($style)'
 style = 'blue'
 truncation_length = 10
 truncate_to_repo = false
-read_only = ' '
-truncation_symbol = '󰦩 '
+read_only = '🔒'
+home_symbol = '🏠'
+truncation_symbol = ''
 before_repo_root_style = 'blue'
 repo_root_style = 'cyan'
-repo_root_format = '[󰉓]($style) [$read_only]($read_only_style) [$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style) '
+repo_root_format = '[$read_only]($read_only_style)[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)'
 disabled = false
 
 [python]
-format = '[$symbol$pyenv_prefix($version )(\($virtualenv\) )]($style) '
-symbol = ' '
+format = '[$symbol$pyenv_prefix($version)(\($virtualenv\))]($style) '
+symbol = '🐍'
 style = 'bold yellow'
 disabled = false
 
 [rust]
-format = '[$symbol($version )]($style) '
-symbol = '🦀 '
+format = '[$symbol($version)]($style) '
+symbol = '🦀'
 style = 'bold yellow'
 
 [git_branch]
 always_show_remote = false
-format = '[$symbol $branch(:$remote_branch)]($style) '
+format = '[$symbol$branch(:$remote_branch)]($style) '
 style = 'purple'
-symbol = ''
+symbol = '🌿'
 truncation_length = 100
 truncation_symbol = '…'
 disabled = false
@@ -104,22 +81,22 @@ disabled = false
 
 [git_status]
 format = '($conflicted )($stashed )($deleted )($renamed )($modified )($staged )($untracked )($ahead_behind )'
-conflicted = '[ $count](red)'
-ahead = '[ $count](green)'
-behind = '[ $count](green)'
-diverged = '[ $ahead_count](green)[ $behind_count](red)'
-untracked = '[ $count](white)'
-stashed = '[ $count](blue)'
-modified = '[󱇮 $count](yellow)'
-staged = '[ $count](green)'
-renamed = '[󰝶 $count](yellow)'
-deleted = '[󰮈 $count](yellow)'
+conflicted = '[⛔$count](red)'
+ahead = '[🔼$count](yellow)'
+behind = '[🔽$count](yellow)'
+diverged = '[🔼$ahead_count](yellow) [🔽$behind_count](yellow)'
+untracked = '[⬜$count](white)'
+stashed = '[⏸️$count](yellow)'
+modified = '[✅$count](green)'
+staged = '[⏹️$count](yellow)'
+renamed = '[🟩$count](green)'
+deleted = '[❎$count](yellow)'
 disabled = false
 
 [git_metrics]
-format = '(([ $added ]($added_style))([ $deleted ]($deleted_style)) )' 
+format = '([✔️$added]($added_style) )([❌$deleted]($deleted_style) )'
 added_style='green'
-deleted_style='yellow'
+deleted_style='red'
 disabled = false
 
 # Palette definitions
