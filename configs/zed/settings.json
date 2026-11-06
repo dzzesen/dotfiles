@@ -265,6 +265,7 @@
         "dock": "right",
     },
     "git_panel": {
+        "group_by": "status",
         "scrollbar": {
             "show": "never",
         },
