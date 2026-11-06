@@ -138,6 +138,11 @@
     "diff_view_style": "unified",
     "agent_servers": {
         "claude-acp": {
+            "default_config_options": {
+                "fast": "off",
+                "effort": "high",
+                "model": "opus[1m]"
+            },
             "type": "registry"
         },
         "cline": {
@@ -459,17 +464,37 @@
             "model": "kimi-k2.5:cloud",
         },
         "default_model": {
-            "effort": "high",
             "enable_thinking": true,
-            "provider": "openai-subscribed",
-            "model": "gpt-5.5",
+            "provider": "ollama",
+            "model": "gemma4:cloud",
         },
         "favorite_models": [
             {
                 "provider": "ollama",
                 "model": "minimax-m2.1:cloud",
-                "enable_thinking": false,
+                "enable_thinking": false
             },
+            {
+                "provider": "ollama",
+                "model": "glm-5.2:cloud",
+                "enable_thinking": true
+            },
+            {
+                "provider": "openai-subscribed",
+                "model": "gpt-5.5",
+                "enable_thinking": true,
+                "effort": "high"
+            },
+            {
+                "provider": "ollama",
+                "model": "deepseek-v4-pro:cloud",
+                "enable_thinking": true
+            },
+            {
+                "provider": "ollama",
+                "model": "gemma4:cloud",
+                "enable_thinking": true
+            }
         ],
         "model_parameters": [],
     },
