@@ -10,6 +10,19 @@
     "cli_default_open_behavior": "existing_window",
     "proxy": "",
     "context_servers": {
+        "agentmemory": {
+            "enabled": true,
+            "remote": false,
+            "command": "npx",
+            "args": [
+                "-y",
+                "@agentmemory/mcp"
+            ],
+            "env": {
+                "AGENTMEMORY_URL": "${AGENTMEMORY_URL}",
+                "AGENTMEMORY_SECRET": "${AGENTMEMORY_SECRET}"
+            }
+        },
         "birthdaybot-obsidian-mcp": {
             "enabled": true,
             "remote": false,
