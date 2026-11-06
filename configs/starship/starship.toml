@@ -16,9 +16,7 @@ $git_branch\
 $git_state\
 $git_status\
 $git_metrics)\
-\n\
-[>>> ](blue)
-"""
+\n[](green) """
 
 [os]
 style = 'blue'
