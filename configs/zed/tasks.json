@@ -1,0 +1,39 @@
+[
+    {
+        "label": "Revert $ZED_GIT_SHA_SHORT — create a commit",
+        "command": "git",
+        "args": ["revert", "--no-edit", "$ZED_GIT_SHA"],
+        "tags": ["git-command"],
+        "reveal": "always"
+    },
+    {
+        "label": "Revert $ZED_GIT_SHA_SHORT — stage changes only",
+        "command": "git",
+        "args": ["revert", "--no-commit", "$ZED_GIT_SHA"],
+        "tags": ["git-command"],
+        "reveal": "always"
+    },
+    {
+        "label": "Reset to $ZED_GIT_SHA_SHORT — soft (keep changes staged)",
+        "command": "git",
+        "args": ["reset", "--soft", "$ZED_GIT_SHA"],
+        "tags": ["git-command"],
+        "reveal": "always"
+    },
+    {
+        "label": "Reset to $ZED_GIT_SHA_SHORT — mixed (keep changes unstaged)",
+        "command": "git",
+        "args": ["reset", "--mixed", "$ZED_GIT_SHA"],
+        "tags": ["git-command"],
+        "reveal": "always"
+    },
+    {
+        "label": "Reset to $ZED_GIT_SHA_SHORT — hard (DISCARD changes)",
+        "command": "printf 'Hard reset moves the current branch and discards tracked changes. Type RESET to continue: '; read -r confirmation && test \"$confirmation\" = RESET && git reset --hard \"$ZED_GIT_SHA\"",
+        "shell": {
+            "program": "/bin/sh"
+        },
+        "tags": ["git-command"],
+        "reveal": "always"
+    }
+]

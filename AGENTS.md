@@ -1,12 +1,22 @@
 # Agent Instructions
 
-## Obsidian MCP
+## Dotter
 
-This project has an Obsidian vault connected via MCP — referred to as **mmm** (my memory). It serves as a knowledge base for architectural decisions, design notes, and project context.
+This repository uses Dotter to manage and deploy dotfiles.
 
-When asked to find or change something in **mmm** / **my memory**, use the Obsidian MCP tools.
+- Edit configuration sources in this repository and use the mappings in `.dotter/global.toml`.
+- Always use Dotter to deploy configuration files. Do not manually create symlinks with `ln -s` or copy files into their deployment targets.
+- Run `dotter deploy --dry-run -v` before `dotter deploy -v` and review the proposed changes.
+- Do not use `--force` to overwrite unexpected target files without explicit user approval. Preserve local changes and report deployment conflicts.
+- Follow `README.md` for system deployment, which uses a separate profile and cache.
 
-- **Project directory in mmm** — Save and read notes about this project in the `configs/dotfiles/` folder in the vault.
-- **Read AGENTS.md in mmm** — The vault's `configs/dotfiles/AGENTS.md` contains project-specific context. Always read it alongside this file when working on this project.
-- **Search the vault first** — Before reading code or making changes, search Obsidian for relevant notes. The vault may already document what you're about to investigate.
-- **Update the vault as you learn** — When you discover or decide something non-obvious (architecture, gotchas, conventions), suggest to write it to the vault so future sessions benefit.
+## Engram
+
+Use Engram persistent memory for architectural decisions, project context, conventions, and non-obvious discoveries.
+
+- Search Engram for relevant project memories before investigating code or making changes.
+- Keep project observations scoped to `dotfiles`; use project discovery when the current project is uncertain.
+- Save important decisions, fixes, configuration changes, and gotchas as work is completed. Include what changed, why, relevant repository-relative paths, and any lessons learned.
+- Update outdated observations when practices change so future sessions do not follow superseded guidance.
+- Treat repository files and verified current behavior as authoritative when memories are stale.
+- If Engram tools are unavailable, state that limitation and continue using the repository context.
