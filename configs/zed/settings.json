@@ -10,27 +10,35 @@
     "cli_default_open_behavior": "existing_window",
     "proxy": "",
     "context_servers": {
-        "agentmemory": {
+        "chrome-devtools-mcp-zed": {
             "enabled": true,
             "remote": false,
             "command": "npx",
             "args": [
                 "-y",
-                "@agentmemory/mcp"
-            ],
-            "env": {
-                "AGENTMEMORY_URL": "${AGENTMEMORY_URL}",
-                "AGENTMEMORY_SECRET": "${AGENTMEMORY_SECRET}"
-            }
+                "chrome-devtools-mcp@1.13.0"
+            ]
         },
-        "birthdaybot-obsidian-mcp": {
+        "sentry": {
             "enabled": true,
             "remote": false,
-            "command": "/home/dzesen/dev/mcps/obsidian/target/release/obsidian-mcp",
-            "args": [],
+            "command": "/bin/sh",
+            "args": [
+                "-c",
+                "exec /bin/sh \"$HOME/.config/zed/sentry-mcp.sh\""
+            ],
             "env": {
-                "OBSIDIAN_VAULT_PATH": "/home/dzesen/mmm",
-            },
+                "MCP_DISABLE_SKILLS": "seer,triage",
+            }
+        },
+        "engram": {
+            "enabled": true,
+            "remote": false,
+            "command": "engram",
+            "args": [
+                "mcp",
+                "--tools=agent,admin"
+            ]
         },
     },
     "context_server_timeout": 20,
@@ -141,14 +149,18 @@
             "default_config_options": {
                 "fast": "off",
                 "effort": "high",
-                "model": "opus[1m]"
+                "model": "opus[1m]",
             },
-            "type": "registry"
+            "type": "registry",
         },
         "cline": {
-            "type": "registry"
+            "type": "registry",
         },
         "codex-acp": {
+            "default_config_options": {
+                "reasoning_effort": "high",
+                "model": "gpt-5.6-terra"
+            },
             "type": "registry",
         },
     },
@@ -156,8 +168,8 @@
         "lsp": true,
         "words_min_length": 1,
     },
-    "show_completions_on_input": false,
-    "show_edit_predictions": true,
+    "show_completions_on_input": true,
+    "show_edit_predictions": false,
     "edit_predictions": {
         "copilot": {
             "enable_next_edit_suggestions": true,
@@ -265,7 +277,7 @@
         "dock": "right",
     },
     "git_panel": {
-        "group_by": "status",
+        "group_by": "none",
         "scrollbar": {
             "show": "never",
         },
@@ -277,7 +289,7 @@
         "collapse_untracked_diff": false,
         "sort_by_path": true,
         "status_style": "icon",
-        "dock": "right",
+        "dock": "left",
         "button": true,
     },
     "outline_panel": {
@@ -315,7 +327,7 @@
         "starts_open": false,
         "folder_icons": true,
         "entry_spacing": "standard",
-        "dock": "right",
+        "dock": "left",
     },
     "active_pane_modifiers": {
         "border_size": 1.0,
@@ -390,25 +402,203 @@
     "format_on_save": "off",
     "base_keymap": "VSCode",
     "agent": {
+        "sandbox_permissions": {
+            "allow_unsandboxed": true
+        },
+        "flexible": false,
         "tool_permissions": {
             "tools": {
+                "mcp:chrome-devtools-mcp-zed:handle_dialog": {
+                    "default": "allow"
+                },
+                "mcp:chrome-devtools-mcp-zed:upload_file": {
+                    "default": "allow"
+                },
+                "mcp:sentry:execute_sentry_tool": {
+                    "default": "allow"
+                },
+                "mcp:chrome-devtools-mcp-zed:type_text": {
+                    "default": "allow"
+                },
+                "mcp:chrome-devtools-mcp-zed:select_page": {
+                    "default": "allow"
+                },
+                "mcp:sentry:search_events": {
+                    "default": "allow"
+                },
+                "mcp:sentry:get_sentry_resource": {
+                    "default": "allow"
+                },
+                "mcp:sentry:search_issues": {
+                    "default": "allow"
+                },
+                "mcp:sentry:search_sentry_tools": {
+                    "default": "allow"
+                },
+                "mcp:sentry:find_projects": {
+                    "default": "allow"
+                },
+                "mcp:sentry:find_organizations": {
+                    "default": "allow"
+                },
+                "mcp:chrome-devtools-mcp-zed:get_console_message": {
+                    "default": "allow"
+                },
+                "mcp:chrome-devtools-mcp-zed:get_network_request": {
+                    "default": "allow"
+                },
+                "mcp:chrome-devtools-mcp-zed:press_key": {
+                    "default": "allow"
+                },
+                "mcp:chrome-devtools-mcp-zed:fill_form": {
+                    "default": "allow"
+                },
+                "mcp:chrome-devtools-mcp-zed:hover": {
+                    "default": "allow"
+                },
+                "mcp:chrome-devtools-mcp-zed:resize_page": {
+                    "default": "allow"
+                },
+                "mcp:chrome-devtools-mcp-zed:close_page": {
+                    "default": "allow"
+                },
+                "mcp:chrome-devtools-mcp-zed:list_network_requests": {
+                    "default": "allow"
+                },
+                "write_file": {
+                    "default": "allow"
+                },
+                "mcp:chrome-devtools-mcp-zed:drag": {
+                    "default": "allow"
+                },
+                "mcp:chrome-devtools-mcp-zed:fill": {
+                    "default": "allow"
+                },
+                "mcp:chrome-devtools-mcp-zed:wait_for": {
+                    "default": "allow"
+                },
+                "mcp:chrome-devtools-mcp-zed:list_console_messages": {
+                    "default": "allow"
+                },
+                "mcp:chrome-devtools-mcp-zed:take_screenshot": {
+                    "default": "allow"
+                },
+                "mcp:chrome-devtools-mcp-zed:new_page": {
+                    "default": "allow"
+                },
+                "mcp:chrome-devtools-mcp-zed:click": {
+                    "default": "allow"
+                },
+                "mcp:chrome-devtools-mcp-zed:evaluate_script": {
+                    "default": "allow"
+                },
+                "mcp:chrome-devtools-mcp-zed:emulate": {
+                    "default": "allow"
+                },
+                "mcp:chrome-devtools-mcp-zed:take_snapshot": {
+                    "default": "allow"
+                },
+                "mcp:chrome-devtools-mcp-zed:navigate_page": {
+                    "default": "allow"
+                },
+                "mcp:chrome-devtools-mcp-zed:list_pages": {
+                    "default": "allow"
+                },
+                "mcp:engram:mem_session_end": {
+                    "default": "allow"
+                },
+                "mcp:engram:mem_session_summary": {
+                    "default": "allow"
+                },
+                "mcp:engram:mem_compare": {
+                    "default": "allow"
+                },
+                "mcp:engram:mem_delete": {
+                    "default": "allow"
+                },
+                "mcp:engram:mem_save_prompt": {
+                    "default": "allow"
+                },
+                "skill": {
+                    "default": "allow"
+                },
+                "mcp:engram:mem_session_start": {
+                    "default": "allow"
+                },
+                "move_path": {
+                    "default": "allow"
+                },
+                "copy_path": {
+                    "default": "allow"
+                },
+                "mcp:engram:mem_context": {
+                    "default": "allow"
+                },
+                "delete_path": {
+                    "default": "allow"
+                },
+                "create_directory": {
+                    "default": "allow"
+                },
+                "mcp:engram:mem_update": {
+                    "default": "allow"
+                },
+                "mcp:engram:mem_get_observation": {
+                    "default": "allow"
+                },
+                "mcp:engram:mem_search": {
+                    "default": "allow"
+                },
+                "mcp:engram:mem_save": {
+                    "default": "allow"
+                },
+                "mcp:engram:mem_suggest_topic_key": {
+                    "default": "allow"
+                },
+                "mcp:engram:mem_current_project": {
+                    "default": "allow"
+                },
+                "mcp:engram:mem_judge": {
+                    "default": "allow"
+                },
+                "mcp:agentmemory:memory_export": {
+                    "default": "allow"
+                },
+                "mcp:agentmemory:memory_audit": {
+                    "default": "allow"
+                },
+                "mcp:agentmemory:memory_smart_search": {
+                    "default": "allow"
+                },
+                "mcp:agentmemory:memory_sessions": {
+                    "default": "allow"
+                },
+                "mcp:agentmemory:memory_recall": {
+                    "default": "allow"
+                },
+                "mcp:agentmemory:memory_save": {
+                    "default": "allow"
+                },
                 "fetch": {
                     "always_allow": [
                         {
                             "pattern": "^https?://raw\\.githubusercontent\\.com"
+                        },
+                        {
+                            "pattern": "^https?://docs\\.slack\\.dev"
                         }
-                    ]
+                    ],
                 },
                 "terminal": {
                     "default": "allow",
                     "always_allow": [
                         {
-                            "pattern": "^pytest\\s+apps/kudos/tests/test_jobs\\.py(\\s|$)"
+                            "pattern": "^pytest\\s+apps/kudos/tests/test_jobs\\.py(\\s|$)",
                         },
                         {
-                            "pattern": "^ruff\\s+check(\\s|$)"
-                        }
-                    ]
+                            "pattern": "^ruff\\s+check(\\s|$)",
+                        },
+                    ],
                 },
                 "mcp:birthdaybot-obsidian-mcp:find_orphan_notes": {
                     "default": "allow",
@@ -451,23 +641,161 @@
                 },
             },
         },
-        "profiles": {},
+        "profiles": {
+            "full-access": {
+                "name": "Full Access",
+                "tools": {
+                    "write_file": true,
+                    "move_path": true,
+                    "edit_file": true,
+                    "terminal": true,
+                    "spawn_agent": true,
+                    "skill": true,
+                    "read_file": true,
+                    "list_directory": true,
+                    "grep": true,
+                    "find_path": true,
+                    "fetch": true,
+                    "diagnostics": true,
+                    "delete_path": true,
+                    "create_directory": true,
+                    "copy_path": true,
+                    "ask_user": true
+                },
+                "enable_all_context_servers": false,
+                "context_servers": {
+                    "sentry": {
+                        "tools": {
+                            "search_sentry_tools": true,
+                            "search_issues": true,
+                            "search_events": true,
+                            "get_sentry_resource": true,
+                            "find_projects": true,
+                            "find_organizations": true,
+                            "execute_sentry_tool": true
+                        }
+                    },
+                    "chrome-devtools-mcp-zed": {
+                        "tools": {
+                            "wait_for": true,
+                            "upload_file": true,
+                            "type_text": true,
+                            "take_snapshot": true,
+                            "take_screenshot": true,
+                            "take_heapsnapshot": true,
+                            "select_page": true,
+                            "resize_page": true,
+                            "press_key": true,
+                            "performance_stop_trace": true,
+                            "performance_start_trace": true,
+                            "performance_analyze_insight": true,
+                            "new_page": true,
+                            "navigate_page": true,
+                            "list_pages": true,
+                            "list_network_requests": true,
+                            "lighthouse_audit": true,
+                            "list_console_messages": true,
+                            "hover": true,
+                            "handle_dialog": true,
+                            "get_network_request": true,
+                            "get_console_message": true,
+                            "fill_form": true,
+                            "fill": true,
+                            "evaluate_script": true,
+                            "drag": true,
+                            "emulate": true,
+                            "close_page": true,
+                            "click": true
+                        }
+                    },
+                    "engram": {
+                        "tools": {
+                            "mem_update": true,
+                            "mem_unpin": true,
+                            "mem_timeline": true,
+                            "mem_suggest_topic_key": true,
+                            "mem_stats": true,
+                            "mem_session_summary": true,
+                            "mem_session_start": true,
+                            "mem_session_end": true,
+                            "mem_search": true,
+                            "mem_save_prompt": true,
+                            "mem_save": true,
+                            "mem_review": true,
+                            "mem_pin": true,
+                            "mem_merge_projects": true,
+                            "mem_judge": true,
+                            "mem_get_observation": true,
+                            "mem_doctor": true,
+                            "mem_delete": true,
+                            "mem_current_project": true,
+                            "mem_context": true,
+                            "mem_compare": true,
+                            "mem_capture_passive": true
+                        }
+                    }
+                },
+                "default_model": {
+                    "provider": "ollama",
+                    "model": "glm-5.3:cloud",
+                    "enable_thinking": true
+                }
+            },
+            "write": {
+                "name": "Write",
+                "tools": {
+                    "copy_path": true,
+                    "create_directory": true,
+                    "create_thread": true,
+                    "delete_path": true,
+                    "diagnostics": true,
+                    "apply_code_action": true,
+                    "ask_user": true,
+                    "edit_file": true,
+                    "write_file": true,
+                    "fetch": true,
+                    "find_path": true,
+                    "find_references": true,
+                    "get_code_actions": true,
+                    "go_to_definition": true,
+                    "list_agents_and_models": true,
+                    "list_directory": true,
+                    "move_path": true,
+                    "rename_symbol": true,
+                    "read_file": true,
+                    "grep": true,
+                    "skill": true,
+                    "spawn_agent": true,
+                    "terminal": true,
+                    "search_web": true
+                },
+                "enable_all_context_servers": true,
+                "context_servers": {}
+            },
+            "ask": {
+                "name": "Ask",
+                "tools": {},
+                "enable_all_context_servers": false,
+                "context_servers": {}
+            }
+        },
         "sidebar_side": "right",
         "dock": "right",
         "show_turn_stats": true,
         "message_editor_min_lines": 4,
         "expand_edit_card": false,
-        "notify_when_agent_waiting": "primary_screen",
+        "notify_when_agent_waiting": "all_screens",
         "single_file_review": false,
-        "default_profile": "write",
+        "default_profile": "full-access",
         "inline_assistant_model": {
             "provider": "ollama",
             "model": "kimi-k2.5:cloud",
         },
         "default_model": {
+            "effort": "medium",
             "enable_thinking": true,
-            "provider": "ollama",
-            "model": "gemma4:cloud",
+            "provider": "openai-subscribed",
+            "model": "gpt-6-astra",
         },
         "favorite_models": [
             {
@@ -477,23 +805,29 @@
             },
             {
                 "provider": "ollama",
-                "model": "glm-5.2:cloud",
+                "model": "glm-5.3-flash:cloud",
+                "enable_thinking": true
+            },
+            {
+                "provider": "ollama",
+                "model": "deepseek-v4.1-flash:cloud",
                 "enable_thinking": true
             },
             {
                 "provider": "openai-subscribed",
-                "model": "gpt-5.5",
+                "model": "gpt-6.1-sol",
                 "enable_thinking": true,
-                "effort": "high"
+                "effort": "medium"
+            },
+            {
+                "provider": "openai-subscribed",
+                "model": "gpt-6-astra",
+                "enable_thinking": true,
+                "effort": "medium"
             },
             {
                 "provider": "ollama",
-                "model": "deepseek-v4-pro:cloud",
-                "enable_thinking": true
-            },
-            {
-                "provider": "ollama",
-                "model": "gemma4:cloud",
+                "model": "mistral-large-4:cloud",
                 "enable_thinking": true
             }
         ],
