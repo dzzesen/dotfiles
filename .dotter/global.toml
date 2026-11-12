@@ -9,6 +9,7 @@ depends = [
   "paru",
   "kitty",
   "zed",
+  "agent-skills",
   "starship",
   "lsd",
 ]
@@ -39,6 +40,9 @@ depends = [
 
 [zed.files]
 "configs/zed" = "~/.config/zed"
+
+[agent-skills.files]
+"configs/agents/skills" = "~/.agents/skills"
 
 [starship.files]
 "configs/starship/starship.toml" = "~/.config/starship.toml"
