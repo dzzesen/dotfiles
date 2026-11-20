@@ -1,3 +1,3 @@
 function ai
-    cd ~ && claude $argv
+    aichat -e $argv
 end
