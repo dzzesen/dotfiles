@@ -277,13 +277,13 @@
         "dock": "right",
     },
     "git_panel": {
+        "folder_indicator": "icon",
         "group_by": "none",
         "scrollbar": {
             "show": "never",
         },
         "show_count_badge": false,
         "diff_stats": true,
-        "folder_icons": true,
         "file_icons": true,
         "tree_view": true,
         "collapse_untracked_diff": false,
@@ -293,7 +293,7 @@
         "button": true,
     },
     "outline_panel": {
-        "folder_icons": true,
+        "folder_indicator": "icon",
         "file_icons": true,
         "indent_guides": {
             "show": "never",
@@ -303,6 +303,7 @@
         "dock": "right",
     },
     "project_panel": {
+        "folder_indicator": "icon",
         "sort_mode": "directories_first",
         "hide_hidden": false,
         "hide_root": true,
@@ -325,7 +326,6 @@
             "show": "never",
         },
         "starts_open": false,
-        "folder_icons": true,
         "entry_spacing": "standard",
         "dock": "left",
     },
@@ -402,6 +402,9 @@
     "format_on_save": "off",
     "base_keymap": "VSCode",
     "agent": {
+        "threads_sidebar": {
+            "position": "right"
+        },
         "sandbox_permissions": {
             "allow_unsandboxed": true
         },
@@ -779,7 +782,6 @@
                 "context_servers": {}
             }
         },
-        "sidebar_side": "right",
         "dock": "right",
         "show_turn_stats": true,
         "message_editor_min_lines": 4,
@@ -792,10 +794,9 @@
             "model": "kimi-k2.5:cloud",
         },
         "default_model": {
-            "effort": "medium",
             "enable_thinking": true,
-            "provider": "openai-subscribed",
-            "model": "gpt-6-astra",
+            "provider": "ollama",
+            "model": "mistral-large-4:cloud",
         },
         "favorite_models": [
             {
@@ -814,21 +815,26 @@
                 "enable_thinking": true
             },
             {
-                "provider": "openai-subscribed",
-                "model": "gpt-6.1-sol",
-                "enable_thinking": true,
-                "effort": "medium"
-            },
-            {
-                "provider": "openai-subscribed",
-                "model": "gpt-6-astra",
-                "enable_thinking": true,
-                "effort": "medium"
-            },
-            {
                 "provider": "ollama",
                 "model": "mistral-large-4:cloud",
                 "enable_thinking": true
+            },
+            {
+                "provider": "ollama",
+                "model": "inkling-2-small:cloud",
+                "enable_thinking": true
+            },
+            {
+                "provider": "openai-subscribed",
+                "model": "gpt-6.2-sol",
+                "enable_thinking": true,
+                "effort": "high"
+            },
+            {
+                "provider": "openai-subscribed",
+                "model": "gpt-6.2-astra",
+                "enable_thinking": true,
+                "effort": "max"
             }
         ],
         "model_parameters": [],
