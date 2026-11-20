@@ -12,6 +12,7 @@ depends = [
   "agent-skills",
   "starship",
   "lsd",
+  "aichat",
 ]
 
 [system]
@@ -49,6 +50,10 @@ depends = [
 
 [lsd.files]
 "configs/lsd" = "~/.config/lsd"
+
+[aichat.files]
+"configs/aichat/config.yaml" = "~/.config/aichat/config.yaml"
+"configs/aichat/functions" = "~/.config/aichat/functions"
 
 [keyd.files]
 "configs/keyd/default.conf" = "/etc/keyd/default.conf"

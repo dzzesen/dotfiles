@@ -1,0 +1,94 @@
+#!/usr/bin/python3
+import json
+import os
+from pathlib import Path
+import shlex
+import shutil
+import subprocess
+import sys
+import tempfile
+import termios
+
+
+MAX_OUTPUT = 16_384
+
+
+def approve(preview: str) -> bool:
+    """Ask for explicit approval on the foreground terminal."""
+    try:
+        fd = os.open("/dev/tty", os.O_RDWR | os.O_NOCTTY)
+        with os.fdopen(fd, "rb", buffering=0) as tty:
+            if os.tcgetpgrp(fd) != os.getpgrp():
+                return False
+            if not termios.tcgetattr(fd)[3] & termios.ICANON:
+                return False
+            termios.tcflush(fd, termios.TCIFLUSH)
+            prompt = (
+                f"\nAIChat proposed this command in {ascii(os.getcwd())}:\n\n"
+                f"{preview}\n\n"
+                "Run this command and share its output with the model? [Y/n] "
+            ).encode()
+            if os.write(fd, prompt) != len(prompt):
+                return False
+            return tty.read(4096).lower() in (b"\n", b"y\n")
+    except (OSError, termios.error, KeyboardInterrupt):
+        return False
+
+
+def run() -> str:
+    """Run one approved program with its original arguments."""
+    try:
+        request = json.loads(sys.argv[1])
+        args = request["argv"]
+    except (IndexError, KeyError, TypeError, ValueError):
+        return "Not run: expected a JSON object with an argv list."
+    if (
+        not isinstance(args, list)
+        or not args
+        or not all(
+            isinstance(arg, str) and all(char.isprintable() or char in "\n\t" for char in arg)
+            for arg in args
+        )
+        or not args[0]
+        or "/" in args[0]
+    ):
+        return "Not run: expected a program name and arguments without terminal control characters."
+
+    executable = shutil.which(args[0], path=os.defpath)
+    if executable is None:
+        return "Not run: the program was not found on the system PATH."
+    command = [executable, *args[1:]]
+    if any("\n" in arg or "\t" in arg for arg in command):
+        preview = "Arguments (JSON): " + json.dumps(command, ensure_ascii=False)
+    else:
+        preview = shlex.join(command)
+    if len(preview.encode()) > 3000:
+        return "Not run: the command is too long to review interactively."
+    if not approve(preview):
+        return "Not run: approval was not received from the foreground terminal. Do not retry automatically."
+
+    with tempfile.TemporaryFile() as output:
+        try:
+            result = subprocess.run(
+                command,
+                stdin=subprocess.DEVNULL,
+                stdout=output,
+                stderr=subprocess.STDOUT,
+                env={"PATH": os.defpath, "HOME": str(Path.home())},
+                start_new_session=True,
+                timeout=30,
+                check=False,
+            )
+            status = f"Exit status: {result.returncode}"
+        except subprocess.TimeoutExpired:
+            status = "Command timed out after 30 seconds."
+        except OSError as error:
+            return f"Could not start the approved command: {error.strerror}"
+        output.seek(0)
+        data = output.read(MAX_OUTPUT + 1)
+        suffix = "\n[Output truncated.]" if len(data) > MAX_OUTPUT else ""
+        return f"{status}\n{data[:MAX_OUTPUT].decode(errors='replace')}{suffix}"
+
+
+if __name__ == "__main__":
+    Path(os.environ.get("LLM_OUTPUT") or "/dev/stdout").write_text(run() + "\n")

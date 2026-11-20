@@ -1,0 +1,19 @@
+[
+  {
+    "name": "run_local_command",
+    "description": "Run a local command after terminal approval. Do not retry a denial.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "argv": {
+          "type": "array",
+          "description": "Program and args. Use fish --no-config -c for shell syntax or python3 -c for Python.",
+          "items": {"type": "string"},
+          "minItems": 1
+        }
+      },
+      "required": ["argv"],
+      "additionalProperties": false
+    }
+  }
+]

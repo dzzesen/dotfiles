@@ -5,3 +5,4 @@
 .dotter/cache/
 .dotter/cache-*.toml
 .dotter/cache-*/
+/configs/aichat/.env
