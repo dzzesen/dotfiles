@@ -1,0 +1,4 @@
+packages = []
+
+[files]
+"configs/greetd/config.toml" = "/etc/greetd/config.toml"
