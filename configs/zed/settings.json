@@ -406,6 +406,7 @@
             "position": "right"
         },
         "sandbox_permissions": {
+            "allow_all_hosts": false,
             "allow_unsandboxed": true
         },
         "flexible": false,
@@ -589,6 +590,9 @@
                         },
                         {
                             "pattern": "^https?://docs\\.slack\\.dev"
+                        },
+                        {
+                            "pattern": "^https?://docs\\.noctalia\\.dev"
                         }
                     ],
                 },
@@ -669,6 +673,55 @@
                 "context_servers": {
                     "sentry": {
                         "tools": {
+                            "whoami": true,
+                            "search_traces": true,
+                            "search_replays": true,
+                            "search_profiles": true,
+                            "search_metrics": true,
+                            "search_logs": true,
+                            "search_issue_events": true,
+                            "search_errors": true,
+                            "search_docs": true,
+                            "search_agent_conversations": true,
+                            "onboarding_status_update": false,
+                            "get_uptime_monitor_details": true,
+                            "get_trace_details": true,
+                            "get_span_details": true,
+                            "get_snapshot_image": true,
+                            "get_snapshot": true,
+                            "get_sentry_mcp_info": true,
+                            "get_replay_details": true,
+                            "get_release_details": true,
+                            "get_profile_details": true,
+                            "get_profile": true,
+                            "get_monitor_details": true,
+                            "get_metric_monitor_details": true,
+                            "get_latest_base_snapshot": true,
+                            "get_issue_user_reports": true,
+                            "get_issue_tag_values": true,
+                            "get_issue_details": true,
+                            "get_issue_breadcrumbs": true,
+                            "get_issue_activity": true,
+                            "get_event_stacktrace": true,
+                            "get_event_attachment": true,
+                            "get_doc": true,
+                            "get_dashboard_details": true,
+                            "get_alert_rule": true,
+                            "get_alert_options": true,
+                            "get_agent_conversation_details": true,
+                            "find_uptime_monitors": true,
+                            "find_teams": true,
+                            "find_releases": true,
+                            "find_related_issues": true,
+                            "find_monitors": true,
+                            "find_metric_monitors": true,
+                            "find_dsns": true,
+                            "find_dropped_events": true,
+                            "find_dashboards": true,
+                            "find_alert_rules": true,
+                            "create_dsn": false,
+                            "create_alert_rule": false,
+                            "add_team_to_project": false,
                             "search_sentry_tools": true,
                             "search_issues": true,
                             "search_events": true,
@@ -680,6 +733,10 @@
                     },
                     "chrome-devtools-mcp-zed": {
                         "tools": {
+                            "set_logpoints": true,
+                            "screencast_stop": true,
+                            "screencast_start": true,
+                            "get_css_styles": true,
                             "wait_for": true,
                             "upload_file": true,
                             "type_text": true,
@@ -713,6 +770,11 @@
                     },
                     "engram": {
                         "tools": {
+                            "mem_session_finalize": true,
+                            "mem_search_prompts": true,
+                            "mem_list_projects": true,
+                            "mem_judge_many": true,
+                            "mem_consolidate": true,
                             "mem_update": true,
                             "mem_unpin": true,
                             "mem_timeline": true,
@@ -796,7 +858,7 @@
         "default_model": {
             "enable_thinking": true,
             "provider": "ollama",
-            "model": "mistral-large-4:cloud",
+            "model": "deepseek-v4.1-flash:cloud",
         },
         "favorite_models": [
             {
