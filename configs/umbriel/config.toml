@@ -6,8 +6,8 @@ mod_key = "Super"
 QT_QPA_PLATFORM = "wayland"
 
 [input.keyboard]
-layout = "us,ru,rs,fi"
-variant = ",,latin,"
+layout = "us,ru"
+variant = ","
 repeat_rate = 90
 repeat_delay = 300
 track_layout = "global"

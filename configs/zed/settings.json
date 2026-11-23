@@ -856,9 +856,10 @@
             "model": "kimi-k2.5:cloud",
         },
         "default_model": {
+            "effort": "high",
             "enable_thinking": true,
-            "provider": "ollama",
-            "model": "deepseek-v4.1-flash:cloud",
+            "provider": "openai-subscribed",
+            "model": "gpt-6.2-sol",
         },
         "favorite_models": [
             {
