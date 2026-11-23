@@ -114,8 +114,8 @@ blur_optimized = false
 "Mod+Ctrl+Down" = "window-move-down"
 "Mod+Ctrl+H" = "column-move-left"
 "Mod+Ctrl+L" = "column-move-right"
-"Mod+Ctrl+J" = "window-move-down"
-"Mod+Ctrl+K" = "window-move-up"
+"Mod+Ctrl+J" = "window-move-to-workspace-next"
+"Mod+Ctrl+K" = "window-move-to-workspace-previous"
 "Mod+Ctrl+Home" = "column-move-to-first"
 "Mod+Ctrl+End" = "column-move-to-last"
 
