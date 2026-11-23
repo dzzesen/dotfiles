@@ -22,5 +22,6 @@ end
 direnv hook fish | source
 
 fish_add_path ~/.cargo/bin
+fish_add_path ~/.local/bin
 
 mise activate fish | source
