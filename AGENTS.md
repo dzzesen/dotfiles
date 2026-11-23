@@ -1,5 +1,17 @@
 # Agent Instructions
 
+## What this repository is
+
+This repository is the canonical description of this machine's working environment: its configuration, the software it is expected to run, and the procedure for rebuilding it. It aims to be reproducible on any reasonable machine, with as little post-install work and as few open questions as possible about what the system contains.
+
+It exists for three purposes:
+
+1. **Fast recovery.** Reinstalling the system and getting back to work should be a short, documented procedure rather than a reconstruction from memory.
+2. **Configuration management.** The repository is the source of truth for configuration. Changes are made here first and then deployed to the system. When a system change cannot be expressed here yet, record it here in the same pass so the repository stays accurate.
+3. **Knowledge base for agents.** The repository tells agents what the system is, what runs on it, which tools and conventions are in use, and where the boundaries are, so they can act without guessing.
+
+Keep the repository small, explicit, and portable. Prefer documenting a machine-specific value over hiding it. When the repository and the live system disagree, treat verified live behavior as evidence and reconcile the repository deliberately. Secrets and machine-local state stay outside Git; the repository documents where they live and how to restore them.
+
 ## Dotter
 
 This repository uses Dotter to manage and deploy dotfiles.

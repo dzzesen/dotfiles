@@ -1,0 +1,4 @@
+# Installed with: npm install -g --prefix ~/.local <name>
+# Binaries land in ~/.local/bin.
+# No user-installed global npm packages today.
+# node-gyp, nopt, and semver in npm ls -g belong to npm itself.

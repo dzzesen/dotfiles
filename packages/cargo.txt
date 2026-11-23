@@ -1,0 +1,6 @@
+# Installed with: cargo install --locked <name>
+# Binaries land in ~/.cargo/bin.
+cargo-expand
+cbindgen
+dioxus-cli
+trunk

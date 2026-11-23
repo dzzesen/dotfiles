@@ -1,0 +1,2 @@
+# Installed with: mise use -g <tool>
+# No global mise tools today.

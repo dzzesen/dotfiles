@@ -1,0 +1,3 @@
+# Installed with: pnpm add -g --global-bin-dir ~/.local/bin <name>
+# Binaries land in ~/.local/bin.
+# No user-installed global pnpm packages today.
