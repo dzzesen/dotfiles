@@ -55,6 +55,9 @@ depends = [
 "configs/aichat/config.yaml" = "~/.config/aichat/config.yaml"
 "configs/aichat/functions" = "~/.config/aichat/functions"
 
+[signal-kwallet.files]
+"configs/signal/signal-desktop-flags.conf" = "~/.config/signal-desktop-flags.conf"
+
 [keyd.files]
 "configs/keyd/default.conf" = "/etc/keyd/default.conf"
 
