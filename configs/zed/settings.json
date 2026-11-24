@@ -412,6 +412,15 @@
         "flexible": false,
         "tool_permissions": {
             "tools": {
+                "mcp:engram:mem_judge_many": {
+                    "default": "allow"
+                },
+                "mcp:engram:mem_timeline": {
+                    "default": "allow"
+                },
+                "mcp:engram:mem_search_prompts": {
+                    "default": "allow"
+                },
                 "mcp:chrome-devtools-mcp-zed:handle_dialog": {
                     "default": "allow"
                 },

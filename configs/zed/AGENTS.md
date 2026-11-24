@@ -4,15 +4,12 @@ Read this file first. It holds the core instructions for every project;
 project files supplement it with project-specific details. If they conflict,
 the project's instructions win.
 
-## Communication
+## Diagrams
 
-- Choose clarity over brevity. Explain important points fully, including
-  context, trade-offs, consequences, and uncertainty. Omit narration,
-  preambles, recaps, and obvious actions.
-- Name the file, function, value, or actor instead of "it" or "this".
-- In status reports, state what changed, where, what was verified, and what is
-  next. Never claim validation passed unless it ran and succeeded.
-- When offering choices, give at most three and recommend one.
+- Keep change-summary prose concise: cover what changed, why it matters, and any important risks or verification limits. Put workflow and implementation detail in the diagrams instead of repeating it in the text.
+- Use a Mermaid sequence diagram for UI changes. Show the user action, the UI and backend participants, and the meaningful requests, responses, and alternative paths.
+- Use a Mermaid class or component diagram for code changes. Name the changed classes, models, or modules, list their relevant fields and methods, and label their relationships. Show types and cardinality where they clarify the design. Omit unrelated members and inherited boilerplate.
+- Include both diagrams when a change affects both UI behavior and code structure.
 
 ## Copy-Pasteable Snippets
 
