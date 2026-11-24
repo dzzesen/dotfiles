@@ -63,6 +63,7 @@ dolphin
 dosfstools
 dotter-rs
 duf
+dux-shell
 e2fsprogs
 efibootmgr
 efitools
@@ -160,6 +161,7 @@ networkmanager-openvpn
 nfs-utils
 nilfs-utils
 ninja
+niri
 noctalia
 noctalia-greeter
 noto-fonts

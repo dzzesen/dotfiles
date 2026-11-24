@@ -1,4 +1,5 @@
 dotter-rs
+dux-greeter-bin
 engram-bin
 google-chrome
 joshuto

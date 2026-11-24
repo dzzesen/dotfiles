@@ -1,0 +1,4 @@
+packages = []
+
+[files]
+"configs/niri/config.kdl" = "~/.config/niri/config.kdl"

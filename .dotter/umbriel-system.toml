@@ -1,4 +1,4 @@
 packages = []
 
 [files]
-"configs/greetd/config.toml" = "/etc/greetd/config.toml"
+"configs/greetd/dms.toml" = { target = "/etc/greetd/config.toml", type = "template" }
