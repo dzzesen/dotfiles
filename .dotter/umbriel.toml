@@ -3,3 +3,4 @@ packages = []
 [files]
 "configs/umbriel/config.toml" = "~/.config/umbriel/config.toml"
 "configs/noctalia/config.toml" = "~/.config/noctalia/config.toml"
+"configs/noctalia/plugins/workspace-dock" = "~/.config/noctalia/plugins/workspace-dock"

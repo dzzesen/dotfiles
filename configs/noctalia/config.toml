@@ -1,2 +1,20 @@
 [shell]
 polkit_agent = true
+
+[plugins]
+enabled = ["dotfiles/workspace-dock"]
+
+[[plugins.source]]
+name = "official"
+kind = "git"
+location = "https://github.com/noctalia-dev/official-plugins"
+
+[[plugins.source]]
+name = "community"
+kind = "git"
+location = "https://github.com/noctalia-dev/community-plugins"
+
+[[plugins.source]]
+name = "dotfiles"
+kind = "path"
+location = "~/.config/noctalia/plugins"
