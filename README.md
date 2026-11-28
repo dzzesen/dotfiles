@@ -8,9 +8,9 @@ This repository is the source of truth for the new machine. The README is the pr
 |---|---|
 | Boot | UEFI, rEFInd with the Catppuccin rEFInd theme |
 | OS | Windows 11 in 300 GB, CachyOS on the rest of the single NVMe |
-| Compositor | Umbriel |
-| Shell | Noctalia Shell |
-| Greeter | Noctalia Greeter on greetd |
+| Compositor | Niri |
+| Shell | Dux Shell |
+| Greeter | Dux Greeter on greetd |
 | Theme | Catppuccin Mocha Green |
 | Desktop | KDE Plasma is not installed |
 | Data dirs | Default XDG dirs plus `~/dev` and `~/notes` |
@@ -42,7 +42,7 @@ Copy these to an external drive. `~/dev` alone is about 65 GB.
 - `~/.cloudflared`
 - `~/.engram`
 
-Do not back up `~/.local/state/noctalia/clipboard`; it may contain secrets.
+If you want to keep your Dux preferences, back up `~/.config/dms/settings.json` and `~/.config/dms/plugin_settings.json`. Do not back up clipboard history; it may contain secrets.
 
 ### 1.2 Snapshot Engram
 
@@ -148,7 +148,7 @@ Boot the CachyOS ISO in UEFI mode.
 - Timezone: `Asia/Ho_Chi_Minh`.
 - Keyboard: `us`.
 - User: `dzesen`.
-- Desktop: choose the minimal/no-desktop option. Umbriel and Noctalia are installed after the base system.
+- Desktop: choose the minimal/no-desktop option. Niri and Dux are installed after the base system.
 - Kernel: `linux-cachyos` plus the NVIDIA open modules for the RTX 3050. Keep `linux-cachyos-lts` as a fallback.
 - Swap: zram, the CachyOS default.
 
@@ -334,38 +334,54 @@ efibootmgr
 
 Move the rEFInd entry to the front with `efibootmgr -o`, or select it once in the firmware menu. Confirm that both Windows Boot Manager and CachyOS appear in rEFInd.
 
-## 6. Desktop: greetd, Noctalia Greeter, Umbriel, Noctalia
+## 6. Desktop: Niri, Dux Shell, and Dux Greeter
 
-### 6.1 Deploy the greetd config
+### 6.1 Deploy Niri
+
+The `niri` profile deploys the compositor config. Niri starts Dux Shell when you log in.
 
 ```sh
-sudo dotter -l .dotter/umbriel-system.toml --cache-file .dotter/cache-umbriel-system.toml --cache-directory .dotter/cache-umbriel-system deploy --dry-run -v
+dotter -l .dotter/niri.toml --cache-file .dotter/cache-niri.toml --cache-directory .dotter/cache-niri deploy --dry-run -v
 ```
 
 ```sh
-sudo dotter -l .dotter/umbriel-system.toml --cache-file .dotter/cache-umbriel-system.toml --cache-directory .dotter/cache-umbriel-system deploy --force -v
+dotter -l .dotter/niri.toml --cache-file .dotter/cache-niri.toml --cache-directory .dotter/cache-niri deploy -v
 ```
 
-### 6.2 GNOME Keyring PAM
+```sh
+niri validate --config configs/niri/config.kdl
+```
 
-KWallet is gone with KDE. Add `pam_gnome_keyring.so` to `/etc/pam.d/greetd`:
+Restore the Dux preferences you backed up before the first login.
+
+### 6.2 Deploy the greetd config
+
+The `greetd` profile deploys `configs/greetd/dms.toml` as `/etc/greetd/config.toml`. It runs Dux Greeter on VT 1.
+
+```sh
+sudo dotter -l .dotter/greetd.toml --cache-file .dotter/cache-greetd.toml --cache-directory .dotter/cache-greetd deploy --dry-run -v
+```
+
+```sh
+sudo dotter -l .dotter/greetd.toml --cache-file .dotter/cache-greetd.toml --cache-directory .dotter/cache-greetd deploy -v
+```
+
+If Dotter reports a conflict on a fresh install, inspect and back up the existing `greetd` config before approving any forced replacement.
+
+```sh
+sudo systemd-tmpfiles --create dms-greeter.conf
+```
+
+### 6.3 GNOME Keyring PAM
+
+If you use GNOME Keyring and it does not unlock on login, check whether the effective `greetd` PAM configuration includes these entries:
 
 - `auth optional pam_gnome_keyring.so`
 - `session optional pam_gnome_keyring.so auto_start`
 
-### 6.3 Greeter appearance
-
-```sh
-sudo systemd-tmpfiles --create noctalia-greeter.conf
-```
-
-```sh
-sudo noctalia-greeter-apply-appearance --setup-system
-```
-
 ### 6.4 Enable greetd
 
-Keep a TTY open while doing this. Never stop the active display manager with `--now` while logged in.
+Keep a spare TTY available. Never stop the active display manager with `--now` while logged in.
 
 ```sh
 sudo systemctl enable greetd.service
@@ -375,59 +391,18 @@ sudo systemctl enable greetd.service
 sudo systemctl disable getty@tty1.service
 ```
 
-Reboot and confirm the Noctalia greeter appears.
-
-### 6.5 Umbriel and Noctalia user configs
-
-The `umbriel` Dotter profile deploys `configs/umbriel/config.toml` and `configs/noctalia/config.toml`:
-
-```sh
-dotter -l .dotter/umbriel.toml --cache-file .dotter/cache-umbriel.toml --cache-directory .dotter/cache-umbriel deploy --dry-run -v
-```
-
-```sh
-dotter -l .dotter/umbriel.toml --cache-file .dotter/cache-umbriel.toml --cache-directory .dotter/cache-umbriel deploy -v
-```
-
-Copy the captured Noctalia shell settings into place after the first login:
-
-```sh
-mkdir -p ~/.local/state/noctalia
-```
-
-```sh
-cp configs/noctalia/settings.toml ~/.local/state/noctalia/settings.toml
-```
-
-### 6.6 Validate the compositor config
-
-```sh
-umbriel config validate
-```
+Reboot and confirm Dux Greeter can log you into Niri.
 
 ## 7. Catppuccin Mocha Green
 
-The captured Noctalia settings already select the community palette `Catppuccin Mocha Green`.
-
-### 7.1 Umbriel border
-
-Set the focused border to Catppuccin green (`#a6e3a1`) in `configs/umbriel/config.toml`, then redeploy:
-
-```sh
-dotter -l .dotter/umbriel.toml --cache-file .dotter/cache-umbriel.toml --cache-directory .dotter/cache-umbriel deploy -v
-```
-
-### 7.2 kitty
+### 7.1 kitty
 
 Switch the include from `Catppuccin-Macchiato.conf` to the Mocha Green variant once it is added under `configs/kitty/`.
 
-### 7.3 GTK, Qt, icons
+### 7.2 GTK, Qt, icons
 
 Install the Catppuccin GTK theme and cursors from the curated AUR list, then set them in `~/.config/gtk-3.0/settings.ini` and `~/.config/gtk-4.0/settings.ini`. Set Papirus folder color to green with `papirus-folders`.
 
-### 7.4 rEFInd and greeter
-
-Use the Mocha theme for rEFInd and let `noctalia-greeter-apply-appearance` theme the greeter.
 
 ## 8. Restore credentials and app data
 
@@ -443,8 +418,8 @@ Use the Mocha theme for rEFInd and let `noctalia-greeter-apply-appearance` theme
 
 - rEFInd starts and lists both Windows and CachyOS.
 - Windows boots from rEFInd.
-- Noctalia Greeter starts on greetd and logs into Umbriel.
-- Noctalia shell starts, uses Catppuccin Mocha Green, and polkit authentication works.
+- Dux Greeter starts on greetd and logs into Niri.
+- Dux Shell starts, and polkit authentication and file pickers work.
 - Audio, Wi-Fi, Bluetooth, brightness, and volume keys work.
 - `nvidia-smi` reports the RTX 3050; the AMD iGPU drives the desktop.
 - keyd mapping: Caps Lock behaves as Ctrl/Esc, Alt and Super are swapped.

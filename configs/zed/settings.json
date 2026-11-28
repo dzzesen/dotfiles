@@ -599,9 +599,6 @@
                         },
                         {
                             "pattern": "^https?://docs\\.slack\\.dev"
-                        },
-                        {
-                            "pattern": "^https?://docs\\.noctalia\\.dev"
                         }
                     ],
                 },

@@ -1,4 +1,4 @@
-## Packages you installed yourself (58, currently installed)
+## Selected packages you installed yourself
 
 **Fonts / theming / shell**
 | package | date |
@@ -14,10 +14,7 @@
 **Wayland shell / login**
 | package | date |
 |---|---|
-| noctalia | 2026‑11‑22 |
-| umbriel | 2026‑11‑22 |
 | greetd | 2026‑11‑22 |
-| noctalia-greeter | 2026‑11‑22 |
 
 **Browsers / chat / media**
 | package | date |

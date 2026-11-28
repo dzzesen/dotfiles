@@ -162,8 +162,6 @@ nfs-utils
 nilfs-utils
 ninja
 niri
-noctalia
-noctalia-greeter
 noto-fonts
 noto-fonts-cjk
 noto-fonts-emoji
@@ -243,7 +241,6 @@ ttf-meslo-nerd
 ttf-opensans
 ufw
 ufw-extras
-umbriel
 unrar
 unzip
 upower
