@@ -20,7 +20,7 @@ the project's instructions win.
 
 ## Code Style
 
-- Write no code comments.
+- Write no code comments. Tool directives are allowed when a diagnostic cannot be fixed in the current change: `# noqa: RULE`, `# type: ignore[code]`, `# ty: ignore[rule]`. Always name the specific rule.
 - Use short docstrings instead. State what a function does in one line; expand only
   when its contract is genuinely non-obvious.
 - Keep functions small and named for their intent, with clear names and explicit
@@ -28,6 +28,15 @@ the project's instructions win.
 - Inline single-use helpers rather than adding indirection.
 - Prefer guard clauses and early returns over nested conditionals.
 - Use the project's formatter, linter, tests, and existing conventions.
+
+## Commits
+
+- Match the style of the repository's recent commits (`git log --oneline -20`):
+  length, capitalization, tense, prefixes, and whether there is a body. If they
+  are short and lowercase, keep yours short and lowercase.
+- Describe only the change. Add no metadata: no `Co-Authored-By` or other
+  trailers, no "Generated with" lines, no agent or tool attribution, no links,
+  no emoji. The same applies to pull request descriptions.
 
 ## Memory
 

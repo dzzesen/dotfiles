@@ -9,11 +9,11 @@ bind -M insert \cp up-or-search
 
 abbr -a mp 'python manage.py'
 abbr -a ll 'lsd -la'
-abbr -a cdd 'cd ~/dev'
-abbr -a cdb 'cd ~/dev/birthdaybot'
-abbr -a cdc 'cd ~/dev/dotfiles'
-abbr -a cdk 'cd ~/dev/kardice'
-abbr -a cds 'cd ~/.ssh'
+abbr -a cdbirthdaybot 'cd ~/dev/birthdaybot'
+abbr -a cdtimebot 'cd ~/dev/timebot'
+abbr -a cddotfiles 'cd ~/dev/dotfiles'
+abbr -a cdkardice 'cd ~/dev/kardice'
+abbr -a cdssh 'cd ~/.ssh'
 
 if not set -q SSH_AUTH_SOCK
     ssh-agent -c | source

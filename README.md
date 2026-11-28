@@ -254,6 +254,27 @@ dotter deploy -v
 
 Conflicts are expected for files the packages created, for example `~/.config/kitty/kitty.conf`. Review each one. Do not use `--force` unless the target contains nothing you want to keep.
 
+#### Claude Code: Engram MCP server
+
+`~/.claude.json` is machine-local state (auth, history, per-project data), so it is not managed by Dotter. Register Engram there at user scope with the same arguments Zed uses in `configs/zed/settings.json`:
+
+```sh
+claude mcp add --scope user engram -- engram mcp --tools=agent,admin
+```
+
+This adds the following to the top-level `mcpServers` in `~/.claude.json`:
+
+```json
+"engram": {
+  "type": "stdio",
+  "command": "engram",
+  "args": ["mcp", "--tools=agent,admin"],
+  "env": {}
+}
+```
+
+Restart Claude Code (or the Claude desktop app) and check with `claude mcp list`.
+
 ### 4.6 Deploy system dotfiles
 
 ```sh
@@ -336,9 +357,9 @@ Move the rEFInd entry to the front with `efibootmgr -o`, or select it once in th
 
 ## 6. Desktop: Niri, Dux Shell, and Dux Greeter
 
-### 6.1 Deploy Niri
+### 6.1 Deploy Niri and the Dux widget
 
-The `niri` profile deploys the compositor config. Niri starts Dux Shell when you log in.
+The `niri` profile deploys the compositor config and the Dock on Focus plugin. Niri starts Dux Shell when you log in.
 
 ```sh
 dotter -l .dotter/niri.toml --cache-file .dotter/cache-niri.toml --cache-directory .dotter/cache-niri deploy --dry-run -v
@@ -352,7 +373,7 @@ dotter -l .dotter/niri.toml --cache-file .dotter/cache-niri.toml --cache-directo
 niri validate --config configs/niri/config.kdl
 ```
 
-Restore the Dux preferences you backed up before the first login.
+Restore the Dux preferences you backed up before the first login. On a fresh setup, add Dock on Focus in **Dock → Apps & widgets** if you want the dock to appear briefly when focus changes.
 
 ### 6.2 Deploy the greetd config
 

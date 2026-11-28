@@ -1,0 +1,11 @@
+{
+    "id": "dotfilesWorkspaceDockReveal",
+    "name": "Dock on Focus",
+    "description": "Briefly reveals the existing dock when Niri changes the focused window or workspace.",
+    "version": "1.0.0",
+    "type": "widget",
+    "capabilities": ["dankbar-widget"],
+    "component": "./DockOnFocus.qml",
+    "icon": "visibility",
+    "requires_dms": ">=2.1.2"
+}

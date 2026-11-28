@@ -2,3 +2,4 @@ packages = []
 
 [files]
 "configs/niri/config.kdl" = "~/.config/niri/config.kdl"
+"configs/dux/plugins/dock-on-focus" = "~/.config/dms/plugins/dock-on-focus"

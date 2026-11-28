@@ -136,7 +136,6 @@
         "enabled": false,
     },
     "autoscroll_on_clicks": false,
-    "scroll_sensitivity": 3.0,
     "buffer_font_weight": 600.0,
     "redact_private_values": false,
     "status_bar": {
@@ -862,10 +861,9 @@
             "model": "kimi-k2.5:cloud",
         },
         "default_model": {
-            "effort": "high",
             "enable_thinking": true,
-            "provider": "openai-subscribed",
-            "model": "gpt-6.2-sol",
+            "provider": "ollama",
+            "model": "deepseek-v4.1-flash:cloud",
         },
         "favorite_models": [
             {

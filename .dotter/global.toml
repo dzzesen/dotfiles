@@ -10,6 +10,7 @@ depends = [
   "kitty",
   "zed",
   "agent-skills",
+  "claude",
   "starship",
   "lsd",
   "aichat",
@@ -41,6 +42,10 @@ depends = [
 
 [zed.files]
 "configs/zed" = "~/.config/zed"
+
+[claude.files]
+"configs/claude/CLAUDE.md" = "~/.claude/CLAUDE.md"
+"configs/claude/settings.json" = "~/.claude/settings.json"
 
 [agent-skills.files]
 "configs/agents/skills" = "~/.agents/skills"

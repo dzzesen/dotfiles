@@ -1,0 +1,1 @@
+../zed/AGENTS.md

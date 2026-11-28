@@ -1,11 +1,69 @@
 spawn-at-startup "dms" "run"
 
+input {
+    keyboard {
+        xkb { layout "us,ru"; }
+        repeat-delay 300
+        repeat-rate 90
+        track-layout "global"
+    }
+    touchpad {
+        tap
+        dwt
+    }
+}
+
+layout {
+    gaps 8
+}
+
+window-rule {
+    match app-id=r#"^dev\.zed\.Zed$"#
+    exclude title=".+"
+    open-floating true
+    open-focused false
+    default-column-width { fixed 480; }
+    default-window-height { fixed 100; }
+}
+
 binds {
-    Mod+T { spawn "kitty"; }
-    Mod+Q { close-window; }
-    Mod+Left { focus-column-left; }
-    Mod+Down { focus-window-down; }
-    Mod+Up { focus-window-up; }
-    Mod+Right { focus-column-right; }
-    Mod+Shift+E { quit; }
+    F24 repeat=false hotkey-overlay-title="Open Dux launcher (tap Mod)" { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
+
+    Mod+BackSpace repeat=false hotkey-overlay-title="Open power menu" { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
+
+    Mod+Space repeat=false { toggle-overview; }
+    Mod+Shift+Slash { show-hotkey-overlay; }
+    Mod+N repeat=false { switch-layout "next"; }
+    Print repeat=false { screenshot; }
+
+    Mod+Q repeat=false { close-window; }
+    Mod+H { focus-column-left; }
+    Mod+L { focus-column-right; }
+    Mod+Ctrl+H { move-column-left; }
+    Mod+Ctrl+L { move-column-right; }
+
+    Mod+J { focus-workspace-down; }
+    Mod+K { focus-workspace-up; }
+    Mod+Ctrl+J { move-window-to-workspace-down; }
+    Mod+Ctrl+K { move-window-to-workspace-up; }
+
+    Mod+BracketLeft { consume-or-expel-window-left; }
+    Mod+BracketRight { consume-or-expel-window-right; }
+    Mod+Minus { set-column-width "-25%"; }
+    Mod+Equal { set-column-width "+25%"; }
+    Mod+Shift+Minus { set-window-height "-5%"; }
+    Mod+Shift+Equal { set-window-height "+5%"; }
+    Mod+F repeat=false { maximize-column; }
+    Mod+Shift+F repeat=false { fullscreen-window; }
+    Mod+Ctrl+F repeat=false { toggle-window-floating; }
+
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "increment" "3"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "decrement" "3"; }
+    XF86AudioMute allow-when-locked=true repeat=false { spawn "dms" "ipc" "call" "audio" "mute"; }
+    XF86AudioMicMute allow-when-locked=true repeat=false { spawn "dms" "ipc" "call" "audio" "micmute"; }
+    XF86AudioPlay allow-when-locked=true repeat=false { spawn "dms" "ipc" "call" "mpris" "playPause"; }
+    XF86AudioNext allow-when-locked=true repeat=false { spawn "dms" "ipc" "call" "mpris" "next"; }
+    XF86AudioPrev allow-when-locked=true repeat=false { spawn "dms" "ipc" "call" "mpris" "previous"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "increment" "5" ""; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "decrement" "5" ""; }
 }
