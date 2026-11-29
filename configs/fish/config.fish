@@ -2,6 +2,10 @@ starship init fish | source
 
 set -gx fish_greeting
 
+if not set -q EDITOR
+    set -gx EDITOR vim
+end
+
 fish_hybrid_key_bindings
 
 bind -M insert \cn down-or-search
