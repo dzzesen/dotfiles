@@ -15,12 +15,15 @@ depends = [
   "claude",
   "starship",
   "lsd",
+  "niri",
+  "signal-kwallet",
 ]
 
 [system]
 depends = [
   "keyd",
   "networkmanager",
+  "greetd",
 ]
 
 [git.files]
