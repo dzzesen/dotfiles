@@ -1,9 +1,0 @@
-dotter-rs
-dux-greeter-bin
-engram-bin
-google-chrome
-joshuto
-otf-myna
-slack-desktop
-tabularis-bin
-zoom

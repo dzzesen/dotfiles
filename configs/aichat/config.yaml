@@ -1,9 +1,0 @@
-model: Ollama:deepseek-v4.1-flash
-function_calling: true
-clients:
-  - type: openai-compatible
-    name: Ollama
-    api_base: https://ollama.com/v1
-    models:
-      - name: deepseek-v4.1-flash
-        supports_function_calling: true

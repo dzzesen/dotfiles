@@ -22,6 +22,10 @@ This repository uses Dotter to manage and deploy dotfiles.
 - Do not use `--force` to overwrite unexpected target files without explicit user approval. Preserve local changes and report deployment conflicts.
 - Follow `README.md` for system deployment, which uses a separate profile and cache.
 
+## Packages
+
+`install.sh` is the only managed package and global-tool inventory. For each approved install or removal through Zed, verify the resulting manager state and add or remove the entry in the same operation. If a command fails, report it; reflect only verified changes, including any successes in a partial batch.
+
 ## Engram
 
 Use Engram persistent memory for architectural decisions, project context, conventions, and non-obvious discoveries.

@@ -10,17 +10,16 @@ depends = [
   "paru",
   "kitty",
   "zed",
+  "agent-instructions",
   "agent-skills",
   "claude",
   "starship",
   "lsd",
-  "aichat",
 ]
 
 [system]
 depends = [
   "keyd",
-  "pacman",
   "networkmanager",
 ]
 
@@ -30,7 +29,7 @@ depends = [
 [fish.files]
 "configs/fish/config.fish" = "~/.config/fish/config.fish"
 "configs/fish/completions" = "~/.config/fish/completions"
-"configs/fish/functions" = "~/.config/fish/functions"
+
 
 [pnpm.files]
 "configs/pnpm/config.yaml" = "~/.config/pnpm/config.yaml"
@@ -48,8 +47,11 @@ depends = [
 "configs/zed" = "~/.config/zed"
 
 [claude.files]
-"configs/claude/CLAUDE.md" = "~/.claude/CLAUDE.md"
 "configs/claude/settings.json" = "~/.claude/settings.json"
+
+[agent-instructions.files]
+"configs/agents/AGENTS.md" = "~/.config/zed/AGENTS.md"
+"configs/agents/CLAUDE.md" = "~/.claude/CLAUDE.md"
 
 [agent-skills.files]
 "configs/agents/skills" = "~/.agents/skills"
@@ -60,9 +62,13 @@ depends = [
 [lsd.files]
 "configs/lsd" = "~/.config/lsd"
 
-[aichat.files]
-"configs/aichat/config.yaml" = "~/.config/aichat/config.yaml"
-"configs/aichat/functions" = "~/.config/aichat/functions"
+
+[niri.files]
+"configs/niri/config.kdl" = "~/.config/niri/config.kdl"
+"configs/dux/plugins/dock-on-focus" = "~/.config/dms/plugins/dock-on-focus"
+
+[greetd.files]
+"configs/greetd/dms.toml" = { target = "/etc/greetd/config.toml", type = "template" }
 
 [signal-kwallet.files]
 "configs/signal/signal-desktop-flags.conf" = "~/.config/signal-desktop-flags.conf"
@@ -70,8 +76,6 @@ depends = [
 [keyd.files]
 "configs/keyd/default.conf" = "/etc/keyd/default.conf"
 
-[pacman.files]
-"configs/paru/pacman.conf" = "/etc/pacman.conf"
 
 [networkmanager.files]
 "configs/networkmanager/conf.d/wifi-powersave.conf" = "/etc/NetworkManager/conf.d/wifi-powersave.conf"

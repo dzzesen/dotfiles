@@ -1,3 +1,0 @@
-# Installed with: pnpm add -g <name> after deploying the home Dotter profile.
-# Binaries land in ~/.local/bin.
-@fission-ai/openspec
