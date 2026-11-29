@@ -305,7 +305,7 @@
         "folder_indicator": "icon",
         "sort_mode": "directories_first",
         "hide_hidden": false,
-        "hide_root": true,
+        "hide_root": false,
         "sticky_scroll": true,
         "git_status_indicator": true,
         "diagnostic_badges": false,
