@@ -5,6 +5,7 @@ default_target_type = "symbolic"
 depends = [
   "git",
   "fish",
+  "pnpm",
   "direnv",
   "paru",
   "kitty",
@@ -30,6 +31,9 @@ depends = [
 "configs/fish/config.fish" = "~/.config/fish/config.fish"
 "configs/fish/completions" = "~/.config/fish/completions"
 "configs/fish/functions" = "~/.config/fish/functions"
+
+[pnpm.files]
+"configs/pnpm/config.yaml" = "~/.config/pnpm/config.yaml"
 
 [direnv.files]
 "configs/direnv/direnv.toml" = "~/.config/direnv/direnv.toml"

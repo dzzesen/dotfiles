@@ -8,7 +8,7 @@ Package lists for rebuilding the system. They record what is installed, not a re
 | `aur.txt` | Foreign/AUR packages (`pacman -Qqem`). |
 | `cargo.txt` | Global cargo tools (`cargo install --locked`). |
 | `npm.txt` | Global npm tools (`npm install -g --prefix ~/.local`). |
-| `pnpm.txt` | Global pnpm tools (`pnpm add -g --global-bin-dir ~/.local/bin`). |
+| `pnpm.txt` | Global pnpm tools (`pnpm add -g` after deploying the home Dotter profile). |
 | `uv.txt` | uv tools (`uv tool install`). |
 | `mise.txt` | Global mise tools (`mise use -g`). |
 
@@ -47,3 +47,13 @@ mise ls --global
 ```
 
 Tool-manager lists are maintained by hand; add a package name when you install one.
+
+## Restoring global pnpm tools
+
+After deploying the home Dotter profile, run from the repository root:
+
+```sh
+awk 'NF && $1 !~ /^#/ { print $1 }' packages/pnpm.txt | xargs -r pnpm add -g
+```
+
+pnpm puts executables in `~/.local/bin`. Check the installed packages with `pnpm list -g --depth=0`.
