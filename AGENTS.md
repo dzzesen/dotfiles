@@ -12,15 +12,11 @@ It exists for three purposes:
 
 Keep the repository small, explicit, and portable. Prefer documenting a machine-specific value over hiding it. When the repository and the live system disagree, treat verified live behavior as evidence and reconcile the repository deliberately. Secrets and machine-local state stay outside Git; the repository documents where they live and how to restore them.
 
-## Dotter
+## Configuration deployment
 
-This repository uses Dotter to manage and deploy dotfiles.
-
-- Edit configuration sources in this repository and use the mappings in `.dotter/global.toml`.
-- Always use Dotter to deploy configuration files. Do not manually create symlinks with `ln -s` or copy files into their deployment targets.
-- Run `dotter deploy --dry-run -v` before `dotter deploy -v` and review the proposed changes.
-- Do not use `--force` to overwrite unexpected target files without explicit user approval. Preserve local changes and report deployment conflicts.
-- Follow `README.md` for system deployment, which uses a separate profile and cache.
+- Edit configuration sources in this repository first.
+- Deploy user configuration with Dotter using `.dotter/global.toml`. Run `dotter deploy --dry-run -v` and review the preview before `dotter deploy -v`. Do not bypass Dotter or use `--force` without explicit approval.
+- Install NetworkManager, keyd, and greetd settings as regular files using the explicit commands in `README.md`, not Dotter. Apply system files and service actions only with approval for the live change.
 
 ## Packages
 

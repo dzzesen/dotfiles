@@ -7,11 +7,11 @@ Make the configuration used by this setup easy to locate, deploy, and review. Ke
 ## Requirements
 
 ### Requirement: Discoverable configuration ownership
-The repository SHALL keep retained configuration sources under a clearly named owner and identify every managed destination and its deployment profile through Dotter. A retained but manually imported extra SHALL be distinguishable from automatically deployed configuration.
+The repository SHALL keep retained configuration sources under a clearly named owner. Dotter SHALL identify destinations for managed user configuration, and the README SHALL identify destinations for managed system configuration. Manually imported extras SHALL remain distinct from managed configuration.
 
 #### Scenario: Locate a configured application
 - **WHEN** a maintainer wants to change a managed application setting
-- **THEN** the configuration tree identifies the owning application or shared concern and the Dotter configuration identifies where it is deployed and whether it is part of the default profile
+- **THEN** the configuration tree identifies the owning application or shared concern, and either the Dotter mappings or the README's system install commands identify where it is deployed
 
 #### Scenario: Find a retained manual extra
 - **WHEN** the owner keeps a browser import or another extra that Dotter does not deploy
@@ -40,7 +40,7 @@ The repository SHALL manage global settings for Zed and Claude Code without stor
 - **THEN** each application retains its own settings where their formats differ, and credentials, history, and machine-local agent state remain outside version control and are not replaced
 
 ### Requirement: Safe Dotter deployment
-The repository SHALL use Dotter for managed config changes and preview each affected profile before deployment. It SHALL preserve unrelated destination files and require separate approval before replacing an unexpected target or changing privileged live state.
+The repository SHALL use Dotter only for managed user configuration and preview changes before deployment. It SHALL preserve unrelated destination files and require explicit approval before replacing an unexpected target.
 
 #### Scenario: An unexpected target already exists
 - **WHEN** the dry run reports a conflicting target
@@ -48,7 +48,14 @@ The repository SHALL use Dotter for managed config changes and preview each affe
 
 #### Scenario: Deploy user configuration independently
 - **WHEN** a maintainer deploys only the user configuration
-- **THEN** that deployment does not write to privileged targets or invoke the privileged profile's service actions
+- **THEN** that deployment does not write to privileged targets or invoke system service actions
+
+### Requirement: Explicit system configuration installation
+The repository SHALL install managed NetworkManager, keyd, and greetd settings as regular files from tracked sources using explicit commands in the README, not Dotter. Changing privileged live state SHALL require separate approval.
+
+#### Scenario: Apply one system configuration change
+- **WHEN** the owner approves applying a changed system configuration
+- **THEN** only the relevant destination is replaced, and any service activation or restart is an explicit separate action
 
 ### Requirement: Scoped file association changes
 During live cleanup, the maintainer SHALL change only the approved per-user file associations. The replacement application SHALL be installed and advertise support for the affected file types. The maintainer SHALL preserve a way to restore the prior defaults and verify the resulting associations before retiring an app that handled those files.

@@ -19,12 +19,6 @@ depends = [
   "signal-kwallet",
 ]
 
-[system]
-depends = [
-  "keyd",
-  "networkmanager",
-  "greetd",
-]
 
 [git.files]
 "configs/git/gitconfig" = "~/.gitconfig"
@@ -70,15 +64,6 @@ depends = [
 "configs/niri/config.kdl" = "~/.config/niri/config.kdl"
 "configs/dux/plugins/dock-on-focus" = "~/.config/dms/plugins/dock-on-focus"
 
-[greetd.files]
-"configs/greetd/dms.toml" = { target = "/etc/greetd/config.toml", type = "template" }
 
 [signal-kwallet.files]
 "configs/signal/signal-desktop-flags.conf" = "~/.config/signal-desktop-flags.conf"
-
-[keyd.files]
-"configs/keyd/default.conf" = "/etc/keyd/default.conf"
-
-
-[networkmanager.files]
-"configs/networkmanager/conf.d/wifi-powersave.conf" = "/etc/NetworkManager/conf.d/wifi-powersave.conf"

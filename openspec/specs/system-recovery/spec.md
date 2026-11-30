@@ -7,7 +7,7 @@ Provide a short recovery path from a compatible base system that uses the reposi
 ## Requirements
 
 ### Requirement: Concise recovery entry point
-The root README SHALL explain the prerequisites and ordered steps for running the package installer and deploying the required Dotter profiles from a compatible base system. It SHALL point to the relevant repository paths without duplicating package descriptions, package lists, or Dotter mappings.
+The root README SHALL explain the prerequisites and ordered steps for installing packages, deploying user configuration with Dotter, and installing system configuration explicitly from a compatible base system. It SHALL point to the relevant repository paths without duplicating package descriptions, package lists, or Dotter mappings.
 
 #### Scenario: Restore after a reinstall
 - **WHEN** the owner opens the README on a fresh compatible base system
@@ -15,7 +15,7 @@ The root README SHALL explain the prerequisites and ordered steps for running th
 
 #### Scenario: Inspect what the repository installs or deploys
 - **WHEN** the owner or an agent wants to know which packages or configs are managed
-- **THEN** the README points to the executable inventory and Dotter configuration as the respective sources of truth
+- **THEN** the README points to the executable package inventory and Dotter user mappings, and identifies the tracked sources for the system install commands
 
 ### Requirement: Necessary local-state restore information
 For local state or generated files required by the retained configuration, the recovery procedure SHALL state how to restore or regenerate them when that information cannot be inferred from tracked files. It SHALL NOT include secret values or private state.
@@ -33,4 +33,4 @@ The recovery procedure SHALL distinguish automated package and config restoratio
 
 #### Scenario: Apply privileged configuration
 - **WHEN** the owner reaches a privileged deployment step after package installation
-- **THEN** its own preview and command are shown separately, along with any prerequisite that prevents applying it safely on the wrong system
+- **THEN** the file install and service commands are shown separately for each system component, along with prerequisites and precautions for disruptive actions

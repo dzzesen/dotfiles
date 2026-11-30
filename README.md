@@ -2,7 +2,7 @@
 
 Start with a bootable, updated CachyOS install and working distro repositories. Choose kernels, matching graphics drivers, firmware, filesystem tools, and the boot manager during base setup. On the RTX 3050 laptop, keep `linux-cachyos` with `linux-cachyos-nvidia-open` and `linux-cachyos-lts` with `linux-cachyos-lts-nvidia-open`; verify both kernels boot. Keep the distro's `pacman.conf`. If needed, set `ParallelDownloads = 3` under its `[options]` section without replacing the file.
 
-[`install.sh`](install.sh) is the package and global-tool inventory. [`configs/`](configs/) holds sources by owner; [`.dotter/global.toml`](.dotter/global.toml) maps those sources to targets. Dotter has two profiles: [`home`](.dotter/local.toml) for user config and [`system`](.dotter/system.toml) for `/etc`, each with its own cache.
+[`install.sh`](install.sh) is the package and global-tool inventory. [`configs/`](configs/) holds sources by owner. [`.dotter/global.toml`](.dotter/global.toml) maps user files; the commands below install system files as regular copies.
 
 ## 1. Bootstrap and restore user tools
 
@@ -80,27 +80,66 @@ For local Ollama use, restore or fetch your models separately. Enable its servic
 sudo systemctl enable --now ollama.service
 ```
 
-## 3. Apply the system profile
+## 3. Install system configuration
 
-The system profile includes Dux Greeter. Deploy it only after Niri validates and the `greeter` account and `dms-greeter` are present. Back up any existing `/etc/greetd/config.toml` before replacing it.
+Run these from the checkout after installing packages. Each `install` command replaces its destination with a root-owned regular file. For later changes, edit the source in `configs/`, then rerun only the relevant install and service commands.
 
-Keep a spare TTY and a way to reconnect to the network. Deployment reloads the keyboard mapping and restarts NetworkManager. Preview first, check only the intended targets appear, and deploy only when it is safe to interrupt those services:
+### NetworkManager
+
+This drop-in disables Wi-Fi power saving. Restart only when a brief network interruption is safe.
 
 ```sh
-sudo dotter -l .dotter/system.toml --cache-file .dotter/cache-system.toml --cache-directory .dotter/cache-system deploy --dry-run -v
+sudo install -D -T -o root -g root -m 0644 configs/networkmanager/conf.d/wifi-powersave.conf /etc/NetworkManager/conf.d/wifi-powersave.conf
 ```
 
 ```sh
-sudo dotter -l .dotter/system.toml --cache-file .dotter/cache-system.toml --cache-directory .dotter/cache-system deploy -v
+sudo systemctl restart NetworkManager.service
 ```
 
+### keyd
+
+Proceed only if validation passes. Keep a spare TTY available before applying a new keyboard mapping.
+
+```sh
+keyd check configs/keyd/default.conf
+```
+
+```sh
+sudo install -D -T -o root -g root -m 0644 configs/keyd/default.conf /etc/keyd/default.conf
+```
+
+On first setup, enable and start keyd:
+
+```sh
+sudo systemctl enable --now keyd.service
+```
+
+If keyd is already running, reload it instead:
+
+```sh
+sudo keyd reload
+```
+
+### greetd
+
+Confirm Niri validates and the `greeter` account and `/usr/bin/dms-greeter` are present. Resolve any competing display manager before enabling greetd.
+
+```sh
+sudo install -D -T -o root -g root -m 0644 configs/greetd/dms.toml /etc/greetd/config.toml
+```
 
 ```sh
 sudo systemd-tmpfiles --create dms-greeter.conf
 ```
 
-When ready, enable greetd for the next boot. Resolve any competing display manager first without stopping the current session. If login fails, use another TTY to disable greetd and return to a text login.
+On first setup, enable greetd for the next boot:
 
 ```sh
 sudo systemctl enable greetd.service
+```
+
+For later changes, reboot or log out of the graphical session and restart greetd from a separate TTY. Restarting it from the session it launched can end that session. If login fails, use a spare TTY to disable greetd and return to a text login.
+
+```sh
+sudo systemctl restart greetd.service
 ```
