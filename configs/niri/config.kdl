@@ -31,9 +31,9 @@ binds {
 
     Mod+BackSpace repeat=false hotkey-overlay-title="Open power menu" { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
 
-    Mod+Space repeat=false { toggle-overview; }
+    Mod+V repeat=false { toggle-overview; }
     Mod+Shift+Slash { show-hotkey-overlay; }
-    Mod+N repeat=false { switch-layout "next"; }
+    Mod+Space repeat=false { switch-layout "next"; }
     Print repeat=false { screenshot; }
 
     Mod+Q repeat=false { close-window; }
