@@ -109,6 +109,7 @@ install_paru ffmpegthumbnailer
 install_paru ffmpegthumbs
 install_paru filelight
 install_paru firefox
+install_paru foot
 install_paru fsarchiver
 install_paru fwupd
 install_paru git
@@ -139,7 +140,6 @@ install_paru kdialog
 install_paru keyd
 install_paru kinfocenter
 install_paru kio-admin
-install_paru kitty
 install_paru kscreen
 install_paru kwallet-pam
 install_paru kwalletmanager
