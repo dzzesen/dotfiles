@@ -887,5 +887,14 @@
   "notificationTimeoutNormal": 10000,
   "notificationShowTimeoutBar": true,
   "desktopWidgetInstances": [],
-  "osdAlwaysShowValue": true
+  "osdAlwaysShowValue": true,
+  "osdPosition": 0,
+  "osdPowerProfileEnabled": false,
+  "useSystemSoundTheme": true,
+  "keyboardRepeatDelay": 600,
+  "keyboardRepeatRate": 25,
+  "powerMenuGridLayout": false,
+  "powerMenuDefaultAction": "poweroff",
+  "powerActionConfirm": true,
+  "avatarRing": "primary"
 }

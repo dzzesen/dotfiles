@@ -34,7 +34,6 @@ binds {
     Mod+V repeat=false { toggle-overview; }
     Mod+Shift+Slash { show-hotkey-overlay; }
     Mod+Space repeat=false { switch-layout "next"; }
-    Print repeat=false { screenshot; }
 
     Mod+Q repeat=false { close-window; }
     Mod+H { focus-column-left; }
@@ -56,6 +55,8 @@ binds {
     Mod+F repeat=false { maximize-column; }
     Mod+Shift+F repeat=false { fullscreen-window; }
     Mod+Ctrl+F repeat=false { toggle-window-floating; }
+
+    Print repeat=false { spawn "flameshot" "gui"; }
 
     XF86AudioRaiseVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "increment" "3"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "decrement" "3"; }

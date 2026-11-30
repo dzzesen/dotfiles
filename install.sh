@@ -109,6 +109,7 @@ install_paru ffmpegthumbnailer
 install_paru ffmpegthumbs
 install_paru filelight
 install_paru firefox
+install_paru flameshot
 install_paru foot
 install_paru fsarchiver
 install_paru fwupd
@@ -118,6 +119,7 @@ install_paru glances
 install_paru gloox
 install_paru google-chrome
 install_paru greetd
+install_paru grim
 install_paru gst-libav
 install_paru gst-plugin-pipewire
 install_paru gst-plugin-va
@@ -226,9 +228,9 @@ install_paru shellcheck
 install_paru shelly
 install_paru signal-desktop
 install_paru slack-desktop
+install_paru slurp
 install_paru smartmontools
 install_paru sof-firmware
-install_paru spectacle
 install_paru starship
 install_paru subversion
 install_paru switcheroo-control
@@ -255,8 +257,10 @@ install_paru vlc-plugins-all
 install_paru vulkan-icd-loader
 install_paru wget
 install_paru wireplumber
+install_paru wl-clipboard
 install_paru wpa_supplicant
 install_paru wxwidgets-gtk3
+install_paru xdg-desktop-portal-wlr
 install_paru xdg-user-dirs
 install_paru xfsprogs
 install_paru xl2tpd

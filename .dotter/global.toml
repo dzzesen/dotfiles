@@ -58,6 +58,7 @@ depends = [
 
 [niri.files]
 "configs/niri/config.kdl" = "~/.config/niri/config.kdl"
+"configs/niri/niri-portals.conf" = "~/.config/xdg-desktop-portal/niri-portals.conf"
 "configs/niri/dms/cursor.kdl" = "~/.config/niri/dms/cursor.kdl"
 "configs/niri/dms/layout.kdl" = "~/.config/niri/dms/layout.kdl"
 "configs/niri/dms/windowrules.kdl" = "~/.config/niri/dms/windowrules.kdl"
