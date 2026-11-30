@@ -6,7 +6,6 @@ depends = [
   "git",
   "fish",
   "pnpm",
-  "direnv",
   "paru",
   "kitty",
   "zed",
@@ -30,9 +29,6 @@ depends = [
 
 [pnpm.files]
 "configs/pnpm/config.yaml" = "~/.config/pnpm/config.yaml"
-
-[direnv.files]
-"configs/direnv/direnv.toml" = "~/.config/direnv/direnv.toml"
 
 [paru.files]
 "configs/paru/paru.conf" = "~/.config/paru/paru.conf"

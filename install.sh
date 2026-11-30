@@ -88,7 +88,6 @@ install_paru cloudflared
 install_paru cmake
 install_paru cpupower
 install_paru deno
-install_paru direnv
 install_paru dmidecode
 install_paru dmraid
 install_paru dnsmasq

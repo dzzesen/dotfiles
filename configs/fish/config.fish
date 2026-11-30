@@ -23,8 +23,6 @@ if not set -q SSH_AUTH_SOCK
     ssh-agent -c | source
 end
 
-direnv hook fish | source
-
 fish_add_path ~/.cargo/bin
 fish_add_path ~/.local/bin
 
