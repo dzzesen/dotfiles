@@ -58,6 +58,12 @@ depends = [
 
 [niri.files]
 "configs/niri/config.kdl" = "~/.config/niri/config.kdl"
+"configs/niri/dms/cursor.kdl" = "~/.config/niri/dms/cursor.kdl"
+"configs/niri/dms/layout.kdl" = "~/.config/niri/dms/layout.kdl"
+"configs/niri/dms/windowrules.kdl" = "~/.config/niri/dms/windowrules.kdl"
+"configs/dux/settings.json" = "~/.config/dms/settings.json"
+"configs/dux/plugin_settings.json" = "~/.config/dms/plugin_settings.json"
+"configs/dux/themes/catppuccin" = "~/.config/dms/themes/catppuccin"
 "configs/dux/plugins/dock-on-focus" = "~/.config/dms/plugins/dock-on-focus"
 
 
