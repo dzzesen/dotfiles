@@ -260,14 +260,15 @@ install_paru wireplumber
 install_paru wl-clipboard
 install_paru wpa_supplicant
 install_paru wxwidgets-gtk3
+install_paru xdg-desktop-portal-gnome
 install_paru xdg-desktop-portal-wlr
 install_paru xdg-user-dirs
 install_paru xfsprogs
 install_paru xl2tpd
 install_paru xsettingsd
+install_paru xwayland-satellite
 install_paru zed
 install_paru zip
-install_paru zoom
 
 install_pnpm @fission-ai/openspec
 
