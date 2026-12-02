@@ -6,9 +6,10 @@ import QtQuick
 QtObject {
     id: root
 
-    readonly property int maximumMinutes: 1440
+    readonly property int maximumSeconds: 24 * 60 * 60
+    readonly property var durationPattern: /^([0-9]+)(?::([0-5][0-9]))?$/
     readonly property string status: _status
-    readonly property string lastMinutes: _lastMinutes
+    readonly property string inputValue: _inputValue
     readonly property int remainingSeconds: Math.ceil(_remainingMs / 1000)
     readonly property string label: {
         if (status === "finished")
@@ -20,19 +21,27 @@ QtObject {
     }
 
     property string _status: "idle"
-    property string _lastMinutes: ""
+    property string _inputValue: ""
     property real _remainingMs: 0
     property real _deadline: 0
 
-    function acceptsMinutes(value: string): bool {
-        return /^[0-9]+$/.test(value) && Number(value) >= 1 && Number(value) <= maximumMinutes;
+    function _durationSeconds(value: string): real {
+        const parts = durationPattern.exec(value);
+        if (!parts)
+            return 0;
+        const seconds = Number(parts[1]) * 60 + Number(parts[2] ?? 0);
+        return seconds <= maximumSeconds ? seconds : 0;
+    }
+
+    function acceptsDuration(value: string): bool {
+        return _durationSeconds(value) > 0;
     }
 
     function start(value: string): void {
-        if (status !== "idle" || !acceptsMinutes(value))
+        const seconds = _durationSeconds(value);
+        if (status !== "idle" || seconds === 0)
             return;
-        _lastMinutes = value;
-        _remainingMs = Number(value) * 60000;
+        _remainingMs = seconds * 1000;
         _deadline = Date.now() + _remainingMs;
         _status = "running";
     }
@@ -56,7 +65,7 @@ QtObject {
         if (status !== "running" && status !== "paused")
             return;
 
-        _remainingMs = Math.max(0, _remainingMs + seconds * 1000);
+        _remainingMs = Math.max(0, Math.min(maximumSeconds * 1000, _remainingMs + seconds * 1000));
         if (_remainingMs === 0) {
             _status = "finished";
         } else if (status === "running") {
@@ -64,7 +73,13 @@ QtObject {
         }
     }
 
-    function reset(): void {
+    function restart(): void {
+        if (status === "idle")
+            return;
+        if (status === "running")
+            _update(Date.now());
+        const seconds = remainingSeconds;
+        _inputValue = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
         _remainingMs = 0;
         _deadline = 0;
         _status = "idle";

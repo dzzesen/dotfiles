@@ -61,26 +61,24 @@ PluginComponent {
             spacing: Theme.spacingS
 
             DTextField {
-                id: minutesInput
+                id: durationInput
 
                 Layout.fillWidth: true
-                placeholderText: "Minutes"
+                placeholderText: "Minutes or M:SS"
                 hidePlaceholderOnFocus: false
-
-                text: Local.Countdown.lastMinutes
-                validator: IntValidator {
-                    bottom: 1
-                    top: Local.Countdown.maximumMinutes
+                text: Local.Countdown.inputValue
+                validator: RegularExpressionValidator {
+                    regularExpression: Local.Countdown.durationPattern
                 }
 
-                Component.onCompleted: Qt.callLater(minutesInput.forceActiveFocus)
+                Component.onCompleted: Qt.callLater(durationInput.forceActiveFocus)
                 onAccepted: Local.Countdown.start(text)
             }
 
             DButton {
                 text: "Start"
-                enabled: Local.Countdown.acceptsMinutes(minutesInput.text)
-                onClicked: Local.Countdown.start(minutesInput.text)
+                enabled: Local.Countdown.acceptsDuration(durationInput.text)
+                onClicked: Local.Countdown.start(durationInput.text)
             }
         }
     }
@@ -137,7 +135,7 @@ PluginComponent {
                     Layout.fillWidth: true
                     text: "Restart"
                     variant: "tonal"
-                    onClicked: Local.Countdown.reset()
+                    onClicked: Local.Countdown.restart()
                 }
             }
 
@@ -145,7 +143,7 @@ PluginComponent {
                 Layout.alignment: Qt.AlignHCenter
                 visible: root.finished
                 text: "Restart"
-                onClicked: Local.Countdown.reset()
+                onClicked: Local.Countdown.restart()
             }
         }
     }
