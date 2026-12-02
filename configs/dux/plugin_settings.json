@@ -1,5 +1,8 @@
 {
   "dotfilesWorkspaceDockReveal": {
     "enabled": true
+  },
+  "dotfilesSimpleTimer": {
+    "enabled": true
   }
 }

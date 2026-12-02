@@ -184,6 +184,10 @@
         {
           "id": "notificationButton",
           "enabled": false
+        },
+        {
+          "id": "dotfilesSimpleTimer",
+          "enabled": true
         }
       ],
       "rightWidgets": [

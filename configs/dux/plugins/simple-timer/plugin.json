@@ -1,0 +1,11 @@
+{
+    "id": "dotfilesSimpleTimer",
+    "name": "Simple Timer",
+    "description": "A countdown with manual duration, pause, and time adjustments.",
+    "version": "1.0.0",
+    "type": "widget",
+    "capabilities": ["dankbar-widget"],
+    "component": "./SimpleTimer.qml",
+    "icon": "timer",
+    "requires_dms": ">=2.1.2"
+}

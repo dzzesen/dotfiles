@@ -66,6 +66,7 @@ depends = [
 "configs/dux/plugin_settings.json" = "~/.config/dms/plugin_settings.json"
 "configs/dux/themes/catppuccin" = "~/.config/dms/themes/catppuccin"
 "configs/dux/plugins/dock-on-focus" = "~/.config/dms/plugins/dock-on-focus"
+"configs/dux/plugins/simple-timer" = "~/.config/dms/plugins/simple-timer"
 
 
 [signal-kwallet.files]
