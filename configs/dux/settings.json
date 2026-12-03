@@ -146,27 +146,8 @@
           "reverseScrolling": true
         },
         {
-          "id": "cpuUsage",
-          "enabled": true,
-          "minimumWidth": false
-        },
-        {
-          "id": "memUsage",
-          "enabled": true,
-          "minimumWidth": false,
-          "showSwap": false,
-          "showInGb": false
-        },
-        {
-          "id": "cpuTemp",
-          "enabled": true,
-          "minimumWidth": false
-        },
-        {
-          "id": "network_speed_monitor",
-          "enabled": true,
-          "hideWhenIdle": false,
-          "compactMode": true
+          "id": "systemMonitorPlus",
+          "enabled": true
         }
       ],
       "centerWidgets": [

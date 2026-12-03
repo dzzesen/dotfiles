@@ -51,7 +51,7 @@ The repository SHALL use Dotter only for managed user configuration and preview 
 - **THEN** that deployment does not write to privileged targets or invoke system service actions
 
 ### Requirement: Explicit system configuration installation
-The repository SHALL install managed NetworkManager, keyd, and greetd settings as regular files from tracked sources using explicit commands in the README, not Dotter. Changing privileged live state SHALL require separate approval.
+The repository SHALL install managed system settings, including NetworkManager, the xremap udev rule, and greetd, as regular files from tracked sources using explicit commands in the README, not Dotter. Changing privileged live state SHALL require separate approval.
 
 #### Scenario: Apply one system configuration change
 - **WHEN** the owner approves applying a changed system configuration

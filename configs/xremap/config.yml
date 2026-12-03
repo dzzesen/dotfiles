@@ -1,0 +1,20 @@
+modmap:
+  - name: Keyboard remaps
+    remap:
+      CapsLock:
+        held: LeftCtrl
+        alone: Esc
+      Esc: CapsLock
+      LeftMeta: LeftAlt
+      LeftAlt:
+        held: LeftMeta
+        alone: F24
+
+keymap:
+  - name: Firefox tab switching
+    exact_match: true
+    application:
+      only: [firefox]
+    remap:
+      C-j: C-Tab
+      C-k: C-S-Tab

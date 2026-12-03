@@ -15,6 +15,7 @@ depends = [
   "starship",
   "lsd",
   "niri",
+  "xremap",
   "signal-kwallet",
 ]
 
@@ -67,6 +68,11 @@ depends = [
 "configs/dux/themes/catppuccin" = "~/.config/dms/themes/catppuccin"
 "configs/dux/plugins/dock-on-focus" = "~/.config/dms/plugins/dock-on-focus"
 "configs/dux/plugins/simple-timer" = "~/.config/dms/plugins/simple-timer"
+
+
+[xremap.files]
+"configs/xremap/config.yml" = "~/.config/xremap/config.yml"
+"configs/xremap/xremap.service" = "~/.config/systemd/user/xremap.service"
 
 
 [signal-kwallet.files]

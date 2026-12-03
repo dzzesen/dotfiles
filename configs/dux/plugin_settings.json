@@ -2,7 +2,34 @@
   "dotfilesWorkspaceDockReveal": {
     "enabled": true
   },
+  "dankPomodoroTimer": {
+    "enabled": true
+  },
+  "dankStopwatch": {
+    "enabled": true
+  },
+  "timer": {
+    "enabled": true
+  },
+  "timeManager": {
+    "enabled": true,
+    "defaultTimerMinutes": 120,
+    "lastMode": "pomodoro"
+  },
   "dotfilesSimpleTimer": {
     "enabled": true
+  },
+  "aiOverviewControl": {
+    "enabled": true
+  },
+  "systemMonitorPlus": {
+    "enabled": true,
+    "cpuTempEnabled": true,
+    "ramUsageEnabled": true,
+    "gpuTempEnabled": false,
+    "diskPartitionUsageEnabled": false,
+    "networkSpeedEnabled": true,
+    "EnableRightClickSettings": true,
+    "resourceOrder": "cpuUsage,ramUsage,cpuTemp,gpuTemp,diskPartitionUsage,networkSpeed"
   }
 }

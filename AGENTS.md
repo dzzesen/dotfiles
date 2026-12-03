@@ -16,7 +16,7 @@ Keep the repository small, explicit, and portable. Prefer documenting a machine-
 
 - Edit configuration sources in this repository first.
 - Deploy user configuration with Dotter using `.dotter/global.toml`. Run `dotter deploy --dry-run -v` and review the preview before `dotter deploy -v`. Do not bypass Dotter or use `--force` without explicit approval.
-- Install NetworkManager, keyd, and greetd settings as regular files using the explicit commands in `README.md`, not Dotter. Apply system files and service actions only with approval for the live change.
+- Install system configuration as regular files using the explicit commands in `README.md`, not Dotter. Apply system files and service actions only with approval for the live change.
 
 ## Packages
 

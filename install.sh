@@ -139,7 +139,6 @@ install_paru kdeconnect
 install_paru kdegraphics-thumbnailers
 install_paru kdeplasma-addons
 install_paru kdialog
-install_paru keyd
 install_paru kinfocenter
 install_paru kio-admin
 install_paru kscreen
@@ -265,6 +264,7 @@ install_paru xdg-desktop-portal-wlr
 install_paru xdg-user-dirs
 install_paru xfsprogs
 install_paru xl2tpd
+install_paru xremap-niri-bin
 install_paru xsettingsd
 install_paru xwayland-satellite
 install_paru zed

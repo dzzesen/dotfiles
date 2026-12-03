@@ -1,0 +1,2 @@
+SUBSYSTEM=="misc", KERNEL=="uinput", TAG+="uaccess", OPTIONS+="static_node=uinput"
+ACTION!="remove", SUBSYSTEM=="input", KERNEL=="event*", DEVPATH!="/devices/virtual/*", ENV{ID_INPUT_KEYBOARD}=="1", RUN{program}+="/usr/bin/setfacl -m g:xremap:rw $devnode"

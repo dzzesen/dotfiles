@@ -96,29 +96,31 @@ sudo install -D -T -o root -g root -m 0644 configs/networkmanager/conf.d/wifi-po
 sudo systemctl restart NetworkManager.service
 ```
 
-### keyd
+### xremap
 
-Proceed only if validation passes. Keep a spare TTY available before applying a new keyboard mapping.
+Dotter deploys the remaps and the Niri user service. The dedicated `xremap` group grants raw access to physical keyboards only; membership in `input` is not needed. Remaps apply across the Niri session, not at the greeter or in a TTY.
 
 ```sh
-keyd check configs/keyd/default.conf
+xremap --validate-config configs/xremap/config.yml
 ```
 
 ```sh
-sudo install -D -T -o root -g root -m 0644 configs/keyd/default.conf /etc/keyd/default.conf
+sudo groupadd -f xremap
 ```
-
-On first setup, enable and start keyd:
 
 ```sh
-sudo systemctl enable --now keyd.service
+sudo usermod -aG xremap "$USER"
 ```
-
-If keyd is already running, reload it instead:
 
 ```sh
-sudo keyd reload
+sudo install -D -T -o root -g root -m 0644 configs/xremap/70-xremap.rules /etc/udev/rules.d/70-xremap.rules
 ```
+
+```sh
+systemctl --user enable xremap.service
+```
+
+Reboot so the udev rule and group membership take effect. After logging into Niri, confirm `systemctl --user is-active xremap.service` reports `active` and check the modifier remaps and Firefox tab shortcuts.
 
 ### greetd
 

@@ -1,0 +1,10 @@
+[Unit]
+Description=Keyboard remapping for Niri
+PartOf=niri.service
+After=niri.service
+
+[Service]
+ExecStart=/usr/bin/xremap --desktop niri --watch=device --no-window-logging --allow-launch=false %E/xremap/config.yml
+
+[Install]
+WantedBy=niri.service
