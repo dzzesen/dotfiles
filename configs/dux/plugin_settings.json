@@ -20,16 +20,49 @@
     "enabled": true
   },
   "aiOverviewControl": {
-    "enabled": true
+    "enabled": true,
+    "providerSelection": "claude,openai,ollama-cloud",
+    "pillProviders": "claude",
+    "pinnedProviders": "",
+    "pillShowNames": "false",
+    "pillCompact": "false",
+    "showRemainingQuota": "false",
+    "pillTooltip": "false",
+    "densityMode": "compact",
+    "notifyThreshold": "95"
   },
   "systemMonitorPlus": {
     "enabled": true,
-    "cpuTempEnabled": true,
+    "cpuTempEnabled": false,
     "ramUsageEnabled": true,
     "gpuTempEnabled": false,
     "diskPartitionUsageEnabled": false,
-    "networkSpeedEnabled": true,
+    "networkSpeedEnabled": false,
     "EnableRightClickSettings": true,
     "resourceOrder": "cpuUsage,ramUsage,cpuTemp,gpuTemp,diskPartitionUsage,networkSpeed"
+  },
+  "quickCapture": {
+    "enabled": true,
+    "showToolbar": true,
+    "showToolbarBorder": true,
+    "show_shortcut_hints": true,
+    "color_palette_preset": "adaptive",
+    "ocrLanguage": "afr",
+    "defaultPenThickness": 3,
+    "defaultLineThickness": 3,
+    "defaultArrowThickness": 3,
+    "defaultArrowColor": "#f38ba8",
+    "defaultRectThickness": 3,
+    "defaultRectColor": "#f38ba8",
+    "defaultEllipseThickness": 3,
+    "defaultHighlighterThickness": 3,
+    "defaultStampSize": 3,
+    "defaultRedactThickness": 3,
+    "defaultPixelateIntensity": 4,
+    "defaultSpotlightIntensity": 50,
+    "textCornerRadius": 8,
+    "backgroundDefaultSolidColor": "slot_1",
+    "preset_0_color": "primary",
+    "preset_0_thickness": 3
   }
 }

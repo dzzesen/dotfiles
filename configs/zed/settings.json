@@ -189,6 +189,9 @@
         "HTML": {
             "tab_size": 2,
         },
+        "Python": {
+            "semantic_tokens": "off",
+        },
     },
     "vim": {
         "cursor_shape": {

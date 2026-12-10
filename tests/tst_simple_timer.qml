@@ -41,13 +41,13 @@ TestCase {
         compare(countdown.status, "paused");
         compare(countdown.label, "5:00");
 
-        countdown.adjust(-10);
-        compare(countdown.label, "4:50");
-        countdown.adjust(-60);
-        compare(countdown.label, "3:50");
-        countdown.adjust(10);
-        compare(countdown.label, "4:00");
-        countdown.adjust(60);
+        countdown.adjust(-30);
+        compare(countdown.label, "4:30");
+        countdown.adjust(300);
+        compare(countdown.label, "9:30");
+        countdown.adjust(30);
+        compare(countdown.label, "10:00");
+        countdown.adjust(-300);
         compare(countdown.label, "5:00");
 
         wait(1100);
@@ -59,11 +59,11 @@ TestCase {
 
     function test_restartPrefillsRunningRemainingTime(): void {
         countdown.start("3");
-        countdown.adjust(60);
+        countdown.adjust(30);
         countdown.restart();
         compare(countdown.status, "idle");
         compare(countdown.remainingSeconds, 0);
-        compare(countdown.inputValue, "4:00");
+        compare(countdown.inputValue, "3:30");
     }
 
     function test_restartPrefillsPausedRemainingTime(): void {
@@ -81,10 +81,10 @@ TestCase {
     function test_subtractionClampsToZero(): void {
         countdown.start("1");
         countdown.togglePause();
-        countdown.adjust(-60);
+        countdown.adjust(-300);
         compare(countdown.remainingSeconds, 0);
         compare(countdown.label, "Finished");
-        countdown.adjust(10);
+        countdown.adjust(300);
         countdown.togglePause();
         compare(countdown.status, "finished");
         compare(countdown.remainingSeconds, 0);

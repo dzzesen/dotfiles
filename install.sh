@@ -109,15 +109,17 @@ install_paru ffmpegthumbnailer
 install_paru ffmpegthumbs
 install_paru filelight
 install_paru firefox
-install_paru flameshot
+
 install_paru foot
 install_paru fsarchiver
 install_paru fwupd
 install_paru git
 install_paru git-lfs
+install_paru github-cli
 install_paru glances
 install_paru gloox
 install_paru google-chrome
+install_paru gpu-screen-recorder
 install_paru greetd
 install_paru grim
 install_paru gst-libav
@@ -181,7 +183,7 @@ install_paru noto-fonts
 install_paru noto-fonts-cjk
 install_paru noto-fonts-emoji
 install_paru nss-mdns
-install_paru obs-studio
+
 install_paru ollama
 install_paru openssh
 install_paru os-prober
@@ -255,12 +257,13 @@ install_paru vivaldi
 install_paru vlc-plugins-all
 install_paru vulkan-icd-loader
 install_paru wget
+install_paru wf-recorder
 install_paru wireplumber
 install_paru wl-clipboard
 install_paru wpa_supplicant
 install_paru wxwidgets-gtk3
 install_paru xdg-desktop-portal-gnome
-install_paru xdg-desktop-portal-wlr
+
 install_paru xdg-user-dirs
 install_paru xfsprogs
 install_paru xl2tpd

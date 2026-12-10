@@ -46,6 +46,22 @@ dotter deploy -v
 
 The installer keeps earlier successes if a package fails. Fix the failure and rerun as your normal user. Once pnpm is installed, `pnpm bin -g` should report `~/.local/bin`. Stable is the recovery Rust toolchain; `mise` is for project-specific tools, not global defaults.
 
+### Sign in to GitHub CLI
+
+After installing `github-cli`, sign in as your normal user. This uses GitHub.com and SSH for Git operations, without uploading another SSH key.
+
+```sh
+gh auth login --hostname github.com --git-protocol ssh --web --skip-ssh-key
+```
+
+Enter the one-time code in the browser and authorize GitHub CLI. If `clientco` shows **Grant** or **Request**, use it to grant or request access to its repositories. Verify sign-in:
+
+```sh
+gh auth status --hostname github.com
+```
+
+GitHub CLI credentials are machine-local. Keep them in the system keyring or the CLI's local configuration (`~/.config/gh/hosts.yml` by default); never put them in Git or chat. Start a new Claude Code session in a GitHub checkout and verify read-only PR access with `gh pr status`. If its sandbox blocks GitHub, the keyring, or the SSH agent, leave the sandbox policy unchanged until the specific failure is known.
+
 ## 2. Restore the desktop and app preferences
 
 The home profile deploys the Niri config. Before the first Niri login, restore `cursor.kdl`, `layout.kdl`, and `windowrules.kdl` from a working session's `~/.config/niri/dms/` backup to the same path; they are required includes. Restore `~/.config/dms/settings.json` and `plugin_settings.json` if you want your Dux layout and widget preferences. Keep those backups outside Git, then validate the config:

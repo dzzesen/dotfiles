@@ -25,6 +25,11 @@ the project's instructions win.
   when its contract is genuinely non-obvious.
 - Keep functions small and named for their intent, with clear names and explicit
   types where the language allows.
+- In every language, give variables, functions, classes and other identifiers
+  descriptive names that make sense without the surrounding code:
+  `markdown_editor`, not `editor`. Do not shorten names to save characters.
+- Do not create empty `__init__.py` files. Add one only where a tool requires it,
+  such as a Django `migrations` package.
 - Inline single-use helpers rather than adding indirection.
 - Prefer guard clauses and early returns over nested conditionals.
 - Use the project's formatter, linter, tests, and existing conventions.
@@ -51,8 +56,6 @@ Use Engram (`mem_*`) when available.
 ## MCP Servers
 
 - `engram`: persistent project memory.
-- `chrome-devtools-mcp-zed`: when enabled, verify browser-rendered behavior
-  directly instead of asking for screenshots. Keep checks non-destructive.
 - `sentry`: inspect production errors, events, traces, and projects when asked.
 - Never use a browser or browser automation to access infrastructure tools, including
   Sentry. Use dedicated MCP tools instead. If those tools are unavailable, ask the
@@ -60,11 +63,19 @@ Use Engram (`mem_*`) when available.
 
 ## Remote And Production Safety
 
-- Never connect to remote hosts, including for read-only checks. Ask the user
-  to run commands and share the output.
-- Never run remote state-changing commands, deploys, restarts, installs, or
-  configuration changes, or modify production data or schema. Verify the target
-  environment when unsure.
+- Never connect to remote hosts, including for read-only checks, except for the
+  GitHub repository operations below. Ask the user to run other remote commands
+  and share the output.
+- Never run state-changing commands on remote servers or machines, including
+  deploys, restarts, installs, or configuration changes. Never modify production
+  data or schema. Verify the target environment when unsure.
+- GitHub exception for repositories in the user's task: agents may use `git push`
+  to push feature branches and `gh` to create draft PRs, edit PR titles and
+  descriptions, mark PRs ready for review, read PR status, checks and comments,
+  and post review comments. Pushing to `master` or `main`, force-pushing, merging
+  or closing PRs, and changing repository settings each require an explicit
+  request in chat. This exception does not permit remote shell access, server
+  administration, or production work.
 - Never ask the user to store or share administrator credentials.
 - Do not start long-running local processes; ask the user to start them.
 

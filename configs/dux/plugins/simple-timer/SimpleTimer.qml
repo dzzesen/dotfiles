@@ -27,6 +27,13 @@ PluginComponent {
                 name: root.paused ? "pause" : "timer"
                 size: root.iconSize
                 color: root.statusColor
+
+                MouseArea {
+                    anchors.fill: parent
+                    enabled: !root.idle && !root.finished
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: Local.Countdown.togglePause()
+                }
             }
 
             StyledText {
@@ -106,13 +113,13 @@ PluginComponent {
                 rowSpacing: Theme.spacingS
 
                 AdjustmentButton {
-                    text: "−10s"
-                    seconds: -10
+                    text: "−30s"
+                    seconds: -30
                 }
 
                 AdjustmentButton {
-                    text: "−1m"
-                    seconds: -60
+                    text: "−5m"
+                    seconds: -300
                 }
 
                 DButton {
@@ -122,13 +129,13 @@ PluginComponent {
                 }
 
                 AdjustmentButton {
-                    text: "+10s"
-                    seconds: 10
+                    text: "+30s"
+                    seconds: 30
                 }
 
                 AdjustmentButton {
-                    text: "+1m"
-                    seconds: 60
+                    text: "+5m"
+                    seconds: 300
                 }
 
                 DButton {

@@ -148,6 +148,10 @@
         {
           "id": "systemMonitorPlus",
           "enabled": true
+        },
+        {
+          "id": "dotfilesSimpleTimer",
+          "enabled": true
         }
       ],
       "centerWidgets": [
@@ -165,10 +169,6 @@
         {
           "id": "notificationButton",
           "enabled": false
-        },
-        {
-          "id": "dotfilesSimpleTimer",
-          "enabled": true
         }
       ],
       "rightWidgets": [
@@ -200,6 +200,10 @@
         "clipboard",
         {
           "id": "notepadButton",
+          "enabled": true
+        },
+        {
+          "id": "quickCapture",
           "enabled": true
         },
         {
@@ -881,5 +885,6 @@
   "powerMenuGridLayout": false,
   "powerMenuDefaultAction": "poweroff",
   "powerActionConfirm": true,
-  "avatarRing": "primary"
+  "avatarRing": "primary",
+  "notificationPopupPosition": -1
 }
