@@ -146,7 +146,6 @@ install_paru kio-admin
 install_paru kscreen
 install_paru kwallet-pam
 install_paru kwalletmanager
-install_paru lazygit
 install_paru less
 install_paru libayatana-appindicator
 install_paru libdvdcss
@@ -172,7 +171,6 @@ install_paru mkinitcpio
 install_paru modemmanager
 install_paru mpv
 install_paru mtools
-install_paru neovim
 install_paru netctl
 install_paru networkmanager
 install_paru networkmanager-openvpn

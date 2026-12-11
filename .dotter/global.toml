@@ -9,7 +9,6 @@ depends = [
   "paru",
   "foot",
   "zed",
-  "nvim",
   "agent-instructions",
   "agent-skills",
   "claude",
@@ -40,9 +39,6 @@ depends = [
 
 [zed.files]
 "configs/zed" = "~/.config/zed"
-
-[nvim.files]
-"configs/nvim/init.lua" = "~/.config/nvim/init.lua"
 
 [claude.files]
 "configs/claude/settings.json" = "~/.claude/settings.json"
