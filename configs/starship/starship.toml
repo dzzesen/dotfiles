@@ -1,13 +1,12 @@
 palette = "catppuccin_macchiato"
 
-# characters to draw lines ╭ │ ╰ ─
-# characters for prompt 󱞪 󰘍 󰮶 󰨃 󰫎 󰋇 󰛒 󰶻 󰄾 󰁕 󰜴      󰔰 󱅥 󱎯 󱓞 󰼛 󰮺 󰘁 󰮯 󱣰 󱐋 󰫍 󰥭 󰈽 󰮙 󰈼 󰈿 󰞷 󰅹󰅂 󰁔         󰒊 󰐊 󰊍        
 format = """
 $os\
 $fill\
 $cmd_duration\
 $time\
 \n\
+${custom.home}\
 $directory\
 (\n\
 $python\
@@ -16,23 +15,32 @@ $git_branch\
 $git_state\
 $git_status\
 $git_metrics)\
-\n[](green) """
+\n$character"""
+
+[character]
+success_symbol = '[\$](green)'
+error_symbol = '[\$](red)'
+vimcmd_symbol = '[<](green)'
+vimcmd_replace_one_symbol = '[<](purple)'
+vimcmd_replace_symbol = '[<](purple)'
+vimcmd_visual_symbol = '[<](yellow)'
 
 [os]
+format = '[$symbol]($style)'
 style = 'blue'
 disabled = false
 
 [os.symbols]
-Arch = '🐧'
-CachyOS = '🐧'
+Arch = 'arch '
+CachyOS = 'arch '
 
 [fill]
 symbol = '─'
 style = 'blue'
 
 [cmd_duration]
-min_time = 10_000 # 10s
-format = '[ ⌛ $duration]($style)'
+min_time = 10_000
+format = '[ took $duration]($style)'
 style = 'red'
 disabled = false
 
@@ -46,56 +54,65 @@ format = '[$read_only]($read_only_style)[$path]($style)'
 style = 'blue'
 truncation_length = 10
 truncate_to_repo = false
-read_only = '🔒'
-home_symbol = '🏠'
-truncation_symbol = ''
+read_only = 'ro '
+read_only_style = 'red'
+home_symbol = ''
+truncation_symbol = '.../'
 before_repo_root_style = 'blue'
 repo_root_style = 'cyan'
 repo_root_format = '[$read_only]($read_only_style)[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)'
 disabled = false
 
 [python]
-format = '[$symbol$pyenv_prefix($version)(\($virtualenv\))]($style) '
-symbol = '🐍'
+format = '[$symbol$pyenv_prefix($version)( \($virtualenv\))]($style) '
+version_format = '${major}.${minor}'
+symbol = 'py '
 style = 'bold yellow'
 disabled = false
 
 [rust]
 format = '[$symbol($version)]($style) '
-symbol = '🦀'
+version_format = '${major}.${minor}'
+symbol = 'rs '
 style = 'bold yellow'
 
 [git_branch]
 always_show_remote = false
 format = '[$symbol$branch(:$remote_branch)]($style) '
 style = 'purple'
-symbol = '🌿'
+symbol = 'git:'
 truncation_length = 100
-truncation_symbol = '…'
+truncation_symbol = '...'
 disabled = false
 
 [git_state]
+format = '[$state( $progress_current/$progress_total)]($style) '
 disabled = false
 
 [git_status]
-format = '($conflicted )($stashed )($deleted )($renamed )($modified )($staged )($untracked )($ahead_behind )'
-conflicted = '[⛔$count](red)'
-ahead = '[🔼$count](yellow)'
-behind = '[🔽$count](yellow)'
-diverged = '[🔼$ahead_count](yellow) [🔽$behind_count](yellow)'
-untracked = '[⬜$count](white)'
-stashed = '[⏸️$count](yellow)'
-modified = '[✅$count](green)'
-staged = '[⏹️$count](yellow)'
-renamed = '[🟩$count](green)'
-deleted = '[❎$count](yellow)'
+format = '($conflicted$stashed$deleted$renamed$modified$staged$untracked$ahead_behind)'
+conflicted = '[conflict:$count](bold red) '
+ahead = '[push:$count](yellow) '
+behind = '[pull:$count](yellow) '
+diverged = '[push:$ahead_count](yellow) [pull:$behind_count](yellow) '
+untracked = '[new:$count](white) '
+stashed = '[stash:$count](yellow) '
+modified = '[mod:$count](green) '
+staged = '[staged:$count](yellow) '
+renamed = '[mv:$count](green) '
+deleted = '[del:$count](yellow) '
 disabled = false
 
 [git_metrics]
-format = '([✔️$added]($added_style) )([❌$deleted]($deleted_style) )'
-added_style='green'
-deleted_style='red'
+format = '([+$added]($added_style) )([-$deleted]($deleted_style) )'
+added_style = 'green'
+deleted_style = 'red'
 disabled = false
+
+[custom.home]
+when = 'case "$PWD" in "$HOME"|"$HOME"/*) exit 0;; esac; exit 1'
+shell = ['sh']
+format = '[~](green)'
 
 # Palette definitions
 [palettes.catppuccin_latte]
