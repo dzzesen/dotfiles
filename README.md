@@ -54,7 +54,7 @@ After installing `github-cli`, sign in as your normal user. This uses GitHub.com
 gh auth login --hostname github.com --git-protocol ssh --web --skip-ssh-key
 ```
 
-Enter the one-time code in the browser and authorize GitHub CLI. If `clientco` shows **Grant** or **Request**, use it to grant or request access to its repositories. Verify sign-in:
+Enter the one-time code in the browser and authorize GitHub CLI. If an organization shows **Grant** or **Request**, use it to grant or request access to its repositories. Verify sign-in:
 
 ```sh
 gh auth status --hostname github.com
