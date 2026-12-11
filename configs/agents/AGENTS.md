@@ -52,6 +52,8 @@ Use Engram (`mem_*`) when available.
   save secrets, logs, or speculation.
 - Keep observations scoped to the current project and update them when
   practices change.
+- When a task is done and its memories are saved, offer to back up memory with
+  the `engram-backup` skill; run it only after the user accepts.
 
 ## MCP Servers
 
