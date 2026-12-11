@@ -146,6 +146,7 @@ install_paru kio-admin
 install_paru kscreen
 install_paru kwallet-pam
 install_paru kwalletmanager
+install_paru lazygit
 install_paru less
 install_paru libayatana-appindicator
 install_paru libdvdcss
