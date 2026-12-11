@@ -10,7 +10,16 @@ It exists for three purposes:
 2. **Configuration management.** The repository is the source of truth for configuration. Changes are made here first and then deployed to the system. When a system change cannot be expressed here yet, record it here in the same pass so the repository stays accurate.
 3. **Knowledge base for agents.** The repository tells agents what the system is, what runs on it, which tools and conventions are in use, and where the boundaries are, so they can act without guessing.
 
-Keep the repository small, explicit, and portable. Prefer documenting a machine-specific value over hiding it. When the repository and the live system disagree, treat verified live behavior as evidence and reconcile the repository deliberately. Secrets and machine-local state stay outside Git; the repository documents where they live and how to restore them.
+Keep the repository small, explicit, and portable. Prefer documenting a machine-specific value over hiding it, unless it is private under the rules below. When the repository and the live system disagree, treat verified live behavior as evidence and reconcile the repository deliberately. Secrets and machine-local state stay outside Git; the repository documents where they live and how to restore them.
+
+## Public repository
+
+This repository is public on GitHub. Everything committed, including history, is readable by anyone and cannot be fully withdrawn once pushed.
+
+- Never commit secrets: tokens, API keys, passwords, private keys, `.env` files, session or cookie data. Keep them in local files outside Git, such as `~/.config/zed-secrets/`, and reference them by path.
+- Never commit anything that identifies the employer, clients, or work projects: company names, work domains and hosts (for example a self-hosted Sentry), work email addresses, internal URLs, or repository names. Read such values from local files at runtime instead.
+- Never commit personal data: real names, personal email addresses, phone numbers, home addresses, IP and MAC addresses, Wi-Fi names, serial numbers, or hostnames of private machines. Commit with the GitHub `noreply` address configured in `configs/git/gitconfig`.
+- Before each commit, review the staged diff for these values. If one is found in a change, stop and ask the user; if one is found in existing history, report it instead of rewriting history yourself.
 
 ## Configuration deployment
 

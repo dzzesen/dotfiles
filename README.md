@@ -88,7 +88,7 @@ Vivaldi extras are manual: import the [Catppuccin theme ZIP](configs/vivaldi/the
 
 The home profile configures Signal Desktop to use KWallet 6. If restoring an existing Signal profile, restore its wallet before opening Signal; don't switch credential backends as part of recovery.
 
-Restore Engram memory by cloning the private `dzzesen/my-engram` repository to `~/dev/my-engram` and running `engram sync --import` inside it; the `engram-backup` skill keeps it current. Restore Zed's `~/.config/zed-secrets/sentry-token` from private backups. Restore Cloudflare, PostgreSQL, Tabularis, and project credentials separately if used. If using Engram in Claude, restore only the user-scoped entry in `~/.claude.json`: command `engram`, args `mcp`, `--tools=agent,admin`. Keep the rest of Claude's local state unmanaged. Regenerate OpenSpec's global skills with OpenSpec, not Dotter.
+Restore Engram memory by cloning the private `dzzesen/my-engram` repository to `~/dev/my-engram` and running `engram sync --import` inside it; the `engram-backup` skill keeps it current. Restore Zed's `~/.config/zed-secrets/sentry-host` and `~/.config/zed-secrets/sentry-token` from private backups. Restore Cloudflare, PostgreSQL, Tabularis, and project credentials separately if used. If using Engram in Claude, restore only the user-scoped entry in `~/.claude.json`: command `engram`, args `mcp`, `--tools=agent,admin`. Keep the rest of Claude's local state unmanaged. Regenerate OpenSpec's global skills with OpenSpec, not Dotter.
 
 For local Ollama use, restore or fetch your models separately. Enable its service only when you want it running:
 
