@@ -1,45 +1,85 @@
 {
-  "sandbox": {
-    "enabled": true,
-    "allowUnsandboxedCommands": true,
-    "excludedCommands": [
-      "uv run pytest *"
-    ]
-  },
-  "theme": "dark",
-  "inputNeededNotifEnabled": true,
-  "agentPushNotifEnabled": true,
-  "modelSettings": {
-    "claude-opus-5-5": {
-      "autoCompactWindow": "auto"
+    "sandbox": {
+        "enabled": true,
+        "allowUnsandboxedCommands": true,
+        "excludedCommands": [
+            "uv run pytest *",
+            "gh *",
+            "git fetch",
+            "git fetch *",
+            "git pull *",
+            "git push *",
+            "git ls-remote *",
+            "pnpm test",
+            "pnpm check"
+        ],
+        "filesystem": {
+            "allowWrite": [
+                "~/.cache/prek",
+                "~/.cache/mise",
+                "~/.cache/pnpm",
+                "~/.local/share/pnpm"
+            ]
+        }
     },
-    "claude-sonnet-5-5": {
-      "autoCompactWindow": 1000000
+    "permissions": {
+        "allow": [
+            "Bash(gh auth status)",
+            "Bash(gh pr view *)",
+            "Bash(gh pr list *)",
+            "Bash(gh pr status)",
+            "Bash(gh pr checks *)",
+            "Bash(gh pr diff *)",
+            "Bash(gh run list *)",
+            "Bash(gh run view *)",
+            "Bash(git fetch)",
+            "Bash(git fetch *)",
+            "Bash(git ls-remote *)"
+        ],
+        "ask": [
+            "Bash(git push *)",
+            "Bash(git pull *)",
+            "Bash(gh pr create *)",
+            "Bash(gh pr edit *)",
+            "Bash(gh pr ready *)",
+            "Bash(gh pr merge *)",
+            "Bash(gh api *)"
+        ]
     },
-    "claude-fable-5-2": {
-      "autoCompactWindow": 1000000
+    "theme": "dark",
+    "inputNeededNotifEnabled": true,
+    "agentPushNotifEnabled": true,
+    "modelSettings": {
+        "claude-opus-5-5": {
+            "autoCompactWindow": "auto"
+        },
+        "claude-sonnet-5-5": {
+            "autoCompactWindow": 1000000
+        },
+        "claude-fable-5-2": {
+            "autoCompactWindow": 1000000
+        },
+        "claude-haiku-5-5": {
+            "autoCompactWindow": 1000000
+        },
+        "claude-fable-5-1": {
+            "autoCompactWindow": 1000000
+        },
+        "claude-sonnet-5": {
+            "autoCompactWindow": 1000000
+        },
+        "claude-opus-5": {
+            "autoCompactWindow": 1000000
+        },
+        "claude-fable-5": {
+            "autoCompactWindow": 1000000
+        },
+        "claude-opus-4-8": {
+            "autoCompactWindow": 1000000
+        },
+        "claude-opus-4-7": {
+            "autoCompactWindow": 1000000
+        }
     },
-    "claude-haiku-5-5": {
-      "autoCompactWindow": 1000000
-    },
-    "claude-fable-5-1": {
-      "autoCompactWindow": 1000000
-    },
-    "claude-sonnet-5": {
-      "autoCompactWindow": 1000000
-    },
-    "claude-opus-5": {
-      "autoCompactWindow": 1000000
-    },
-    "claude-fable-5": {
-      "autoCompactWindow": 1000000
-    },
-    "claude-opus-4-8": {
-      "autoCompactWindow": 1000000
-    },
-    "claude-opus-4-7": {
-      "autoCompactWindow": 1000000
-    }
-  },
-  "autoMemoryEnabled": false
+    "autoMemoryEnabled": false
 }

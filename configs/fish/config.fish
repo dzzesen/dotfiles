@@ -14,7 +14,7 @@ bind -M insert \cp up-or-search
 abbr -a mp 'python manage.py'
 abbr -a ll 'lsd -la'
 abbr -a cdbirthdaybot 'cd ~/dev/birthdaybot'
-abbr -a cdbirthdaybot_slack_free 'cd ~/dev/birthdaybot_slack_free'
+abbr -a cdbirthdaybot-moments 'cd ~/dev/birthdaybot-moments'
 abbr -a cdtimebot 'cd ~/dev/timebot'
 abbr -a cddotfiles 'cd ~/dev/dotfiles'
 abbr -a cdkardice 'cd ~/dev/kardice'
