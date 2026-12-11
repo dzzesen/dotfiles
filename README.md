@@ -1,6 +1,6 @@
 # Arch Linux dotfiles recovery
 
-Start with a bootable, updated Arch Linux install and working official repositories. Choose kernels, matching graphics drivers, firmware, filesystem tools, and the boot manager during base setup. On the RTX 3050 laptop, install `linux` with `nvidia-open` and `linux-lts` with `nvidia-open-lts`; verify both kernels boot. Keep the distro's `pacman.conf`. If needed, set `ParallelDownloads = 3` under its `[options]` section without replacing the file.
+Start with a bootable, updated Arch Linux install and working official repositories. Choose kernels, matching graphics drivers, firmware, filesystem tools, and the boot manager during base setup. On the RTX 3050 laptop, install `linux` with `nvidia-open` and `linux-lts` with `nvidia-open-lts`, plus `vulkan-radeon` for the integrated AMD GPU; verify both kernels boot. Keep the distro's `pacman.conf`. If needed, set `ParallelDownloads = 3` under its `[options]` section without replacing the file.
 
 [`install.sh`](install.sh) is the package and global-tool inventory. [`configs/`](configs/) holds sources by owner. [`.dotter/global.toml`](.dotter/global.toml) maps user files; the commands below install system files as regular copies.
 
@@ -60,6 +60,12 @@ dotter deploy -v
 
 The installer keeps earlier successes if a package fails. Fix the failure and rerun as your normal user. Once pnpm is installed, `pnpm bin -g` should report `~/.local/bin`. Stable is the recovery Rust toolchain; `mise` is for project-specific tools, not global defaults.
 
+Make Fish your login shell; it takes effect at your next login:
+
+```sh
+chsh -s /usr/bin/fish
+```
+
 ### Sign in to GitHub CLI
 
 After installing `github-cli`, sign in as your normal user. This uses GitHub.com and SSH for Git operations, without uploading another SSH key.
@@ -102,7 +108,7 @@ Vivaldi extras are manual: import the [Catppuccin theme ZIP](configs/vivaldi/the
 
 The home profile configures Signal Desktop to use KWallet 6. If restoring an existing Signal profile, restore its wallet before opening Signal; don't switch credential backends as part of recovery.
 
-Restore Engram memory by cloning the private `dzzesen/my-engram` repository to `~/dev/my-engram` and running `engram sync --import` inside it; the `engram-backup` skill keeps it current. Restore Zed's `~/.config/zed-secrets/sentry-host` and `~/.config/zed-secrets/sentry-token` from private backups. Restore Cloudflare, PostgreSQL, Tabularis, and project credentials separately if used. If using Engram in Claude, restore only the user-scoped entry in `~/.claude.json`: command `engram`, args `mcp`, `--tools=agent,admin`. Keep the rest of Claude's local state unmanaged. Regenerate OpenSpec's global skills with OpenSpec, not Dotter.
+Restore Engram memory by cloning the private `dzzesen/my-engram` repository to `~/dev/my-engram` and running `engram sync --import` inside it; the `engram-backup` skill keeps it current. Restore Zed's `~/.config/zed-secrets/sentry-host` and `~/.config/zed-secrets/sentry-token` from private backups. Restore the Cloudflare Tunnel token to `~/.config/cloudflared-secrets/tunnel-token` with mode `600`, and run the tunnel with `cloudflared tunnel run --token-file ~/.config/cloudflared-secrets/tunnel-token`; never pass the token on the command line. Restore Cloudflare, PostgreSQL, and project credentials separately if used. If using Engram in Claude, restore only the user-scoped entry in `~/.claude.json`: command `engram`, args `mcp`, `--tools=agent,admin`. Keep the rest of Claude's local state unmanaged. Regenerate OpenSpec's global skills with OpenSpec, not Dotter.
 
 For local Ollama use, restore or fetch your models separately. Enable its service only when you want it running:
 
@@ -113,6 +119,38 @@ sudo systemctl enable --now ollama.service
 ## 3. Install system configuration
 
 Run these from the checkout after installing packages. Each `install` command replaces its destination with a root-owned regular file. For later changes, edit the source in `configs/`, then rerun only the relevant install and service commands.
+
+### Bluetooth
+
+Arch does not enable Bluetooth by default. Enable the BlueZ service, then pair devices from the Dux Bluetooth menu:
+
+```sh
+sudo systemctl enable --now bluetooth.service
+```
+
+### Firewall
+
+Arch does not enable UFW by default. Enable the service, then turn on the firewall with its default policy of denying incoming and allowing outgoing connections:
+
+```sh
+sudo systemctl enable --now ufw.service
+```
+
+```sh
+sudo ufw enable
+```
+
+### Mirrors
+
+Reflector refreshes `/etc/pacman.d/mirrorlist` using the packaged defaults in `/etc/xdg/reflector/reflector.conf`. Refresh it once now, then weekly with the timer:
+
+```sh
+sudo systemctl start reflector.service
+```
+
+```sh
+sudo systemctl enable --now reflector.timer
+```
 
 ### NetworkManager
 
