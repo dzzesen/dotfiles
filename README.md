@@ -1,15 +1,29 @@
-# CachyOS dotfiles recovery
+# Arch Linux dotfiles recovery
 
-Start with a bootable, updated CachyOS install and working distro repositories. Choose kernels, matching graphics drivers, firmware, filesystem tools, and the boot manager during base setup. On the RTX 3050 laptop, keep `linux-cachyos` with `linux-cachyos-nvidia-open` and `linux-cachyos-lts` with `linux-cachyos-lts-nvidia-open`; verify both kernels boot. Keep the distro's `pacman.conf`. If needed, set `ParallelDownloads = 3` under its `[options]` section without replacing the file.
+Start with a bootable, updated Arch Linux install and working official repositories. Choose kernels, matching graphics drivers, firmware, filesystem tools, and the boot manager during base setup. On the RTX 3050 laptop, install `linux` with `nvidia-open` and `linux-lts` with `nvidia-open-lts`; verify both kernels boot. Keep the distro's `pacman.conf`. If needed, set `ParallelDownloads = 3` under its `[options]` section without replacing the file.
 
 [`install.sh`](install.sh) is the package and global-tool inventory. [`configs/`](configs/) holds sources by owner. [`.dotter/global.toml`](.dotter/global.toml) maps user files; the commands below install system files as regular copies.
 
 ## 1. Bootstrap and restore user tools
 
-Restore private backups (SSH keys and access config, work, and app data) separately. Bootstrap Git, Paru, and the AUR build tools if needed:
+Restore private backups (SSH keys and access config, work, and app data) separately. Install Git and the AUR build tools:
 
 ```sh
-sudo pacman -Syu --needed base-devel git paru
+sudo pacman -Syu --needed base-devel git
+```
+
+Paru is not in the official repositories. Build it from the AUR as your normal user:
+
+```sh
+git clone https://aur.archlinux.org/paru.git "$HOME/paru"
+```
+
+```sh
+makepkg -si --dir "$HOME/paru"
+```
+
+```sh
+rm -rf "$HOME/paru"
 ```
 
 Clone or restore this repository, then run the following from its checkout in a POSIX shell:
