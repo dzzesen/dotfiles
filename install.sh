@@ -171,6 +171,7 @@ install_paru mkinitcpio
 install_paru modemmanager
 install_paru mpv
 install_paru mtools
+install_paru neovim
 install_paru netctl
 install_paru networkmanager
 install_paru networkmanager-openvpn
